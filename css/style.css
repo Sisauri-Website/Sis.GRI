@@ -680,3 +680,42 @@ ul {
 .nav-link.active::after {
   background-color: #c97ad0;
 }
+/* ================= მობილურის გაუმჯობესებული რესპონსიულობა ================= */
+@media (max-width: 768px) {
+  .categories,
+  .about,
+  .catalog-section {
+    background-attachment: scroll;
+  }
+
+  .hero {
+    padding: 70px 0;
+  }
+
+  .page-hero {
+    padding: 50px 0;
+  }
+
+  .page-hero h1 {
+    font-size: 2rem;
+  }
+
+  .section-title h2 {
+    font-size: 1.8rem;
+  }
+
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-box {
+    padding: 28px 20px;
+    max-height: 88vh;
+    overflow-y: auto;
+  }
+
+  .filter-btn {
+    padding: 8px 14px;
+    font-size: 0.85rem;
+  }
+}
