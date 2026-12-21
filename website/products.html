@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ka">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>პროდუქცია | Sisauri Grinders</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- ჰედერი -->
+    <header class="header">
+      <div class="container header-container">
+        <a href="index.html" class="logo">
+          <img
+            src="images/logo.jpg"
+            alt="Sisauri Grinders Logo"
+            class="logo-img"
+          />
+          <span class="logo-text">SISAURI <span>GRINDERS</span></span>
+        </a>
+
+        <nav class="nav">
+          <ul class="nav-list">
+            <li>
+              <a href="index.html" class="nav-link" target="_blank">მთავარი</a>
+            </li>
+            <li>
+              <a href="products.html" class="nav-link active">პროდუქცია</a>
+            </li>
+            <li>
+              <a href="contact.html" class="nav-link" target="_blank"
+                >კონტაქტი</a
+              >
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- გვერდის სათაური -->
+    <section class="page-hero">
+      <div class="container">
+        <h1>ჩვენი <span>პროდუქცია</span></h1>
+        <p>
+          გაეცანი ყავის მარცვლების, საფირმო ნაზავებისა და ჩაის სახეობების
+          დეტალურ დახასიათებას
+        </p>
+      </div>
+    </section>
+
+    <!-- ფილტრები და ძიება -->
+    <section class="catalog-section">
+      <div class="container">
+        <div class="catalog-controls">
+          <input
+            type="text"
+            id="searchInput"
+            class="search-input"
+            placeholder="მოძებნე ყავა, ჩაი ან გემო (მაგ: კენია, შოკოლადი, კარკადე)..."
+          />
+
+          <div class="filter-buttons" id="filterButtons">
+            <button class="filter-btn active" data-category="all">ყველა</button>
+            <button class="filter-btn" data-category="blend">
+              ყავის ნაზავები
+            </button>
+            <button class="filter-btn" data-category="origin">
+              მონო-ყავები
+            </button>
+            <button class="filter-btn" data-category="flavored-coffee">
+              არომატული / უკოფეინო
+            </button>
+            <button class="filter-btn" data-category="black-tea">
+              შავი ჩაი
+            </button>
+            <button class="filter-btn" data-category="green-tea">
+              მწვანე ჩაი
+            </button>
+            <button class="filter-btn" data-category="herbal-tea">
+              მცენარეული ჩაი
+            </button>
+            <button class="filter-btn" data-category="fruit-tea">
+              ხილის ჩაი
+            </button>
+            <button class="filter-btn" data-category="special-tea">
+              სხვა ჩაი
+            </button>
+          </div>
+        </div>
+
+        <!-- ყავების სექცია -->
+        <div class="catalog-group" id="coffee">
+          <div class="group-header">
+            <h2>☕ ყავის მარცვლები და ნაზავები</h2>
+          </div>
+          <div class="products-grid" id="coffeeGrid"></div>
+        </div>
+
+        <!-- ჩაების სექცია -->
+        <div class="catalog-group" id="tea">
+          <div class="group-header">
+            <h2>🍵 ჩაის სახეობები</h2>
+          </div>
+          <div class="products-grid" id="teaGrid"></div>
+        </div>
+
+        <p class="no-results" id="noResults" style="display: none">
+          პროდუქტი ვერ მოიძებნა.
+        </p>
+      </div>
+    </section>
+
+    <!-- დეტალური დახასიათების მოდალი -->
+    <div class="modal-overlay" id="productModal">
+      <div class="modal-box">
+        <button class="modal-close" id="modalClose">&times;</button>
+        <span class="product-badge" id="modalBadge"></span>
+        <h2 id="modalTitle"></h2>
+        <p class="modal-subtitle" id="modalSubtitle"></p>
+        <div class="modal-desc" id="modalDesc"></div>
+      </div>
+    </div>
+
+    <!-- ფუტერი -->
+    <footer class="footer">
+      <div class="container footer-content">
+        <p>&copy; 2026 Sisauri Grinders. ყველა უფლება დაცულია.</p>
+      </div>
+    </footer>
+
+    <script src="js/products.js"></script>
+  </body>
+</html>
