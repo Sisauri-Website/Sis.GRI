@@ -719,3 +719,24 @@ ul {
     font-size: 0.85rem;
   }
 }
+
+/* ================= ფასის ბეიჯი ბარათზე ================= */
+.product-card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(130, 36, 136, 0.1);
+}
+
+.product-price {
+  background-color: var(--soft-lavender);
+  color: var(--dark-purple);
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 5px 12px;
+  border-radius: 50px;
+  border: 1px solid rgba(130, 36, 136, 0.18);
+  white-space: nowrap;
+}

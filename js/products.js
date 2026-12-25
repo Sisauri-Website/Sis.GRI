@@ -7,6 +7,7 @@ document.addEventListener("DOMContentLoaded", () => {
       category: "blend",
       categoryLabel: "ყავის ნაზავი",
       tag: "ნაზი & მსუბუქი",
+      price: "7.00 ₾ / 100 გრ",
       description:
         "ერთ-ერთი ყველაზე მოთხოვნადი და მომხმარებლების მუდმივი ფავორიტი ყავა. ხასიათდება ნაზი, მსუბუქი გემოებით. დღის ნებისმიერ მონაკვეთში შესაძლებელია მისი თავისუფლად მირთმევა. ბრაზილიური და ველური ინდონეზიური (კანეფორას) მარცვლების იდეალური ნაზავი; ძალიან გემრიელია როგორც თურქული, ასევე სხვა ტიპის მომზადების წესებისთვის.",
     },
@@ -16,6 +17,7 @@ document.addEventListener("DOMContentLoaded", () => {
       category: "blend",
       categoryLabel: "ყავის ნაზავი",
       tag: "მაღალი კოფეინი",
+      price: "7.50 ₾ / 100 გრ",
       description:
         "ძალიან არომატული ყავა მკვეთრი, ინტენსიური გემოებით. მაღალი კოფეინის მოყვარულთათვის ერთ-ერთი საუკეთესო არჩევანია. ბრაზილიური, კოლუმბიური და ველური ინდონეზიური (კანეფორას) მარცვლების საუცხოო ნაზავი — კანეფორა მატებს კოფეინის მაღალ დონეს, ხოლო კოლუმბიური მარცვალი სიმსუყით და ქაფიანობით ამდიდრებს.",
     },
@@ -25,17 +27,9 @@ document.addEventListener("DOMContentLoaded", () => {
       category: "blend",
       categoryLabel: "ყავის ნაზავი",
       tag: "საშუალო სიძლიერე",
+      price: "8.50 ₾ / 100 გრ",
       description:
         "აღმოსავლური სტილის მოდუღებისათვის ერთ-ერთი საუკეთესოა. კოლუმბიური და ბრაზილიური ყავების ნაერთი აბალანსებს ერთმანეთს — საშუალო სიძლიერის, არომატული, ქაფიანი და კლასიკური ყავა.",
-    },
-    {
-      name: "საფირმო ბლენდი (კენია & იავა)",
-      type: "coffee",
-      category: "blend",
-      categoryLabel: "საფირმო ნაზავი",
-      tag: "ოქროს მარცვლები",
-      description:
-        "კენიასა და იავას მარცვლების (ოქროს მარცვლების) ნაზავი. არომატული, ქაფიანი, მაღალი კოფეინის შემცველობის ყავაა. აფრიკული მარცვლის მდიდარი და ინდონეზიური მარცვლის ეგზოტიკური გემოები მდიდრულ, ცინცხალ გემოებს წინ წევს.",
     },
     {
       name: "საფირმო ბლენდი სისაური",
@@ -43,6 +37,7 @@ document.addEventListener("DOMContentLoaded", () => {
       category: "blend",
       categoryLabel: "საფირმო ნაზავი",
       tag: "გამორჩეული",
+      price: "10.00 ₾ / 100 გრ",
       description:
         "ჩვენი საფირმო და გამორჩეული ნაზავი, რომელიც აერთიანებს კლასიკური და არაკლასიკური გემოს მქონე მარცვლებს. საუცხოო არომატის მქონე ნაზავს მომხმარებლები სწორედ მაშინ ირჩევენ, როდესაც რაიმე ახლის, განსხვავებულისა და გამორჩეულის დაგემოვნება სურთ.",
     },
@@ -52,6 +47,7 @@ document.addEventListener("DOMContentLoaded", () => {
       category: "blend",
       categoryLabel: "ყავის ნაზავი",
       tag: "ეგზოტიკური",
+      price: "13.50 ₾ / 100 გრ",
       description:
         "ეთიოპიისა და იავას (ოქროს მარცვლების) ნაზავი — პირველი ყავების ნაზავი, რაც შექმნილა. ეგზოტიკური, საოცარი არომატების ყავაა და გურმანების მუდმივი ფავორიტი.",
     },
@@ -61,6 +57,7 @@ document.addEventListener("DOMContentLoaded", () => {
       category: "blend",
       categoryLabel: "ყავის ნაზავი",
       tag: "მაღალი ინტენსივობა",
+      price: "11.00 ₾ / 100 გრ",
       description:
         "იტალიური სტილის კლასიკური, სქელი ტანის, არომატული ყავა. გამოირჩევა ინტენსიური, მკვეთრი და კომპლექსური გემოებით. ხშირად იყენებენ სხვადასხვა ალტერნატიული მომზადების წესებისთვის.",
     },
@@ -70,6 +67,7 @@ document.addEventListener("DOMContentLoaded", () => {
       category: "blend",
       categoryLabel: "ყავის ნაზავი",
       tag: "მსუბუქი & ნაზი",
+      price: "11.00 ₾ / 100 გრ",
       description:
         "დახვეწილი ქალბატონების სახელითაა ცნობილი. მსუბუქი, ნაზი და დაბალანსებული არომატების ნაზავია. ძალიან უხდება სხვადასხვა ყავების დანამატები (მაგ: გვატემალა, ელ პუმა, იავა, არომატულები). საშუალო ინტენსივობა.",
     },
@@ -79,15 +77,17 @@ document.addEventListener("DOMContentLoaded", () => {
       category: "blend",
       categoryLabel: "ყავის ნაზავი",
       tag: "დაბალანსებული",
+      price: "9.00 ₾ / 100 გრ",
       description:
         "არომატული, გემრიელი, ნაზად მისართმევი ყავა საშუალოზე მაღალი კოფეინით, თუმცა არაა შემაწუხებელი და საკმაოდ დაბალანსებულია. ცენტრალური ამერიკის ყავების ნაზავია; უხდება კოლუმბიის, ტარაზუს და ნიკარაგუას დანამატები.",
     },
     {
-      name: "გურმეტი (Espresso Blend)",
+      name: "გურმეტი",
       type: "coffee",
       category: "blend",
       categoryLabel: "ყავის ნაზავი",
       tag: "ესპრესო & აპარატი",
+      price: "11.00 ₾ / 100 გრ",
       description:
         "არომატული, ინტენსიური და სქელი ტანის ყავა. ცენტრალური ამერიკის და ინდონეზიური ყავების იდეალური ნაზავი. ხშირად „გამოსაფხიზლებელ“ ყავადაც მოიხსენიებენ. ერთ-ერთი საუკეთესოა აპარატის ყავებისთვის და ასევე საოცარია თურქული წესით მომზადებულ ყავაში.",
     },
@@ -97,6 +97,7 @@ document.addEventListener("DOMContentLoaded", () => {
       category: "blend",
       categoryLabel: "ყავის ნაზავი",
       tag: "ძალიან ინტენსიური",
+      price: "10.00 ₾ / 100 გრ",
       description:
         "სისაურის ქსელში ერთ-ერთი ყველაზე ძლიერი და ინტენსიური, სქელი ტანის ყავა. მაღალი კოფეინის მოყვარული მომხმარებლების ფავორიტია. იყენებენ როგორც აპარატის ყავად (მოკა, ესპრესო, ფილტრი), ასევე თურქული წესით.",
     },
@@ -106,6 +107,7 @@ document.addEventListener("DOMContentLoaded", () => {
       category: "blend",
       categoryLabel: "ყავის ნაზავი",
       tag: "კლასიკური",
+      price: "9.50 ₾ / 100 გრ",
       description:
         "დაბალანსებული, მსუბუქი არომატებისა და სქელი კრემას მქონე ყავა. ცენტრალური ამერიკის ყავების ნაზავია. ძალიან უხდება არომატული ყავების დანამატი. საშუალო ინტენსივობა.",
     },
@@ -117,6 +119,7 @@ document.addEventListener("DOMContentLoaded", () => {
       category: "origin",
       categoryLabel: "მონო-ყავა",
       tag: "დაბალი კოფეინი",
+      price: "8.00 ₾ / 100 გრ",
       description:
         "მსუბუქად მისართმევი, რბილი ყავა. ჩვენს ასორტიმენტში ყველაზე ნაკლები კოფეინი ახასიათებს. „უნივერსალურ ყავად“ ითვლება — ნებისმიერ ყავას ანიჭებს მეტ არომატს და უფრო გემრიელს ხდის.",
     },
@@ -126,6 +129,7 @@ document.addEventListener("DOMContentLoaded", () => {
       category: "origin",
       categoryLabel: "მონო-ყავა",
       tag: "მოტკბო & ქაფიანი",
+      price: "9.00 ₾ / 100 გრ",
       description:
         "კლასიკური ყავების მოყვარულთათვის ერთ-ერთი საუკეთესო არჩევანი. ძალიან არომატული, კარგი ქაფიანობით და ოდნავი სიმსუყით. მირთმევისას ტოვებს მოტკბო გემოებს. უშაქროდ მისართმევად იდეალურია.",
     },
@@ -135,17 +139,29 @@ document.addEventListener("DOMContentLoaded", () => {
       category: "origin",
       categoryLabel: "მონო-ყავა",
       tag: "სქელი ტანი",
+      price: "11.00 ₾ / 100 გრ",
       description:
         "ცნობილია ცინცხალი გემოებით და სასიამოვნო არომატით. ახასიათებს სქელი ტანი. კლასიკური ყავის იდეალური არჩევანია.",
     },
     {
-      name: "ტარაზუ & ელ სალვადორი",
+      name: "ტარაზუ (კოსტა-რიკა)",
       type: "coffee",
       category: "origin",
       categoryLabel: "მონო-ყავა",
       tag: "დაბალანსებული",
+      price: "10.00 ₾ / 100 გრ",
       description:
-        "ტარაზუ ცინცხალი გემოებით, საშუალო ტანითა და დაბალანსებული ხასიათით გამოირჩევა (ხშირად გამოიყენება გურმეტებში). ელ სალვადორს კი საშუალო ტანი, ნაზი არომატი და დაბალანსებული მჟავიანობა ახასიათებს, გამორჩეულად უხდება ესპრესოს.",
+        "ტარაზუ ცინცხალი გემოებით, საშუალო ტანითა და დაბალანსებული ხასიათით გამოირჩევა (ხშირად გამოიყენება გურმეტებში).",
+    },
+    {
+      name: "ელ სალვადორი",
+      type: "coffee",
+      category: "origin",
+      categoryLabel: "მონო-ყავა",
+      tag: "ესპრესოსთვის",
+      price: "9.50 ₾ / 100 გრ",
+      description:
+        "ელ სალვადორს საშუალო ტანი, ნაზი არომატი და დაბალანსებული მჟავიანობა ახასიათებს, გამორჩეულად უხდება ესპრესოს.",
     },
     {
       name: "ნიკარაგუა",
@@ -153,6 +169,7 @@ document.addEventListener("DOMContentLoaded", () => {
       category: "origin",
       categoryLabel: "მონო-ყავა",
       tag: "ციტრუსოვანი",
+      price: "9.50 ₾ / 100 გრ",
       description:
         "ცენტრალური ამერიკიდან გამორჩეული მისი სინაზით და სიმსუბუქით. ახასიათებს საშუალო ტანი, ციტრუსოვანი სიმჟავე და დაბალანსებული გემო.",
     },
@@ -162,33 +179,28 @@ document.addEventListener("DOMContentLoaded", () => {
       category: "origin",
       categoryLabel: "მონო-ყავა",
       tag: "შავი შოკოლადი",
+      price: "11.00 ₾ / 100 გრ",
       description:
         "მომხმარებლების ერთ-ერთი ფავორიტი. სქელი ტანი, საოცარი არომატი, სასიამოვნო მცირედი მჟავიანობა. მირთმევისას მარტივია შავი შოკოლადის ნოტების შეგრძნება.",
     },
-    {
-      name: "პანამა",
-      type: "coffee",
-      category: "origin",
-      categoryLabel: "მონო-ყავა",
-      tag: "ხილოვანი ნოტები",
-      description:
-        "ცნობილია კლასიკური არომატებით, მსუბუქი მჟავიანობით და ხილოვანი ნოტებით. ახასიათებს საშუალო ტანი და მირთმევისას მოტკბო გემოებს ტოვებს.",
-    },
+
     {
       name: "პაპუა ახალი გვინეა",
       type: "coffee",
       category: "origin",
       categoryLabel: "მონო-ყავა",
       tag: "შოკოლადი & თხილი",
+      price: "",
       description:
         "ხშირად სუმატრას და იავას მსგავსი არომატები ახასიათებს. ზოგადად, დაბალანსებული და ნოყიერი ყავაა, შოკოლადის და თხილოვანი ნოტების თანხლებით.",
     },
     {
-      name: "ბალი (სპეც-რეზერვი)",
+      name: "ბალი",
       type: "coffee",
       category: "origin",
       categoryLabel: "მონო-ყავა",
       tag: "სპეც-რეზერვი",
+      price: "",
       description:
         "ბალი ჩვენი სპეც-რეზერვის ყავას წარმოადგენს. ახასიათებს მდიდრული, ეგზოტიკური გემოები და სქელი ტანი. სხვა ინდონეზიურ ყავებთან შედარებით, მეტად კომპლექსურია.",
     },
@@ -198,6 +210,7 @@ document.addEventListener("DOMContentLoaded", () => {
       category: "origin",
       categoryLabel: "მონო-ყავა",
       tag: "მუქი & სქელი ტანი",
+      price: "",
       description:
         "ტენიანი ჰავა სუმატრას განსაკუთრებულ არომატებს სძენს. გამოირჩევა საკმაოდ მუქი, სქელი ტანით, მცირედი მჟავიანობით და ეგზოტიკური გემოებით.",
     },
@@ -207,6 +220,7 @@ document.addEventListener("DOMContentLoaded", () => {
       category: "origin",
       categoryLabel: "მონო-ყავა",
       tag: "ოქროს მარცვალი",
+      price: "",
       description:
         "ყავების დედოფალი, ოქროს მარცვალი. არომატული, სქელი ტანის და ნაზად მისართმევი. გამოირჩევა მაღალი კოფეინით, მცირედი მჟავიანობით და თხილოვანი ნოტებით.",
     },
@@ -216,15 +230,17 @@ document.addEventListener("DOMContentLoaded", () => {
       category: "origin",
       categoryLabel: "მონო-ყავა",
       tag: "ნაზი გემო",
+      price: "9.00 ₾ / 100 გრ",
       description:
         "ახასიათებს ნაზი გემო, მსუბუქი მჟავიანობა და გამორჩეული არომატი. სხვა აფრიკული ყავებისგან განსხვავებით ნაკლებად კომპლექსურია და შედარებით კლასიკური გემოები აქვს.",
     },
     {
-      name: "ტანზანია (პიიბერი)",
+      name: "ტანზანია",
       type: "coffee",
       category: "origin",
       categoryLabel: "მონო-ყავა",
       tag: "იშვიათი მარცვალი",
+      price: "11.00 ₾ / 100 გრ",
       description:
         "კილიმანჯაროს მთებიდან დაკრეფილი იშვიათი პიიბერის მარცვალი ხილოვანი და მდიდრული გემოებით. პიიბერი მუტაციური მარცვალია — ორი ნაყოფის ნაცვლად მხოლოდ ერთი გვხვდება.",
     },
@@ -234,6 +250,7 @@ document.addEventListener("DOMContentLoaded", () => {
       category: "origin",
       categoryLabel: "მონო-ყავა",
       tag: "ოქროს მარცვალი",
+      price: "16.00 ₾ / 100 გრ",
       description:
         "ყავის სამშობლო, ოქროს მარცვალი. ძლიერი არომატით, მჟავიანობით, მდიდრული გემოებითა და მაღალი კოფეინით — მთელი დღის ენერგიას ანიჭებს.",
     },
@@ -243,8 +260,19 @@ document.addEventListener("DOMContentLoaded", () => {
       category: "origin",
       categoryLabel: "მონო-ყავა",
       tag: "ოქროს მარცვალი",
+      price: "16.00 ₾ / 100 გრ",
       description:
         "ოქროს მარცვალი. გამოარჩევს საოცარი არომატი, სქელი ტანი და მცირედი მჟავიანობა (ვულკანური ნიადაგის გამო). მომხმარებლებს სამუდამოდ ამახსოვრებს თავს.",
+    },
+    {
+      name: "მარაგოჯაიპი",
+      type: "coffee",
+      category: "origin",
+      categoryLabel: "მონო-ყავა",
+      tag: "მსხვილი მარცვალი",
+      price: "13.50 ₾ / 100 გრ",
+      description:
+        "გამორჩეულად მსხვილი მარცვლებით ცნობილი მონო-ყავა მდიდარი და სურნელოვანი არომატით.",
     },
     {
       name: "ბერძნული",
@@ -252,6 +280,7 @@ document.addEventListener("DOMContentLoaded", () => {
       category: "origin",
       categoryLabel: "მონო-ყავა",
       tag: "ღია მოხალვა",
+      price: "7.00 ₾ / 100 გრ",
       description:
         "კლასიკური ბერძნული გემოების ყავა, მიიღება ბრაზილია სანტოსის ღია დამუშავებით. ღია ქაფი და მსუბუქად მისართმევი ხასიათი.",
     },
@@ -263,6 +292,7 @@ document.addEventListener("DOMContentLoaded", () => {
       category: "flavored-coffee",
       categoryLabel: "უკოფეინო ყავა",
       tag: "0% კოფეინი",
+      price: "12.00 ₾ / 100 გრ",
       description:
         "სრულიად უკოფეინო, 100% არაბიკის მარცვალი, რომელსაც ბუნებრივად აქვს გამოცლილი კოფეინი (უმეტესად ნიკარაგუას მარცვლები). ძალიან გემრიელი და სასიამოვნოდ მისართმევია.",
     },
@@ -272,15 +302,17 @@ document.addEventListener("DOMContentLoaded", () => {
       category: "flavored-coffee",
       categoryLabel: "არომატული ყავა",
       tag: "ბრაზილია სანტოსი",
+      price: "13.50 ₾ / 100 გრ",
       description:
         "შავი შოკოლადის არომატზე დამუშავებული ბრაზილია სანტოსის ყავა, მსუბუქად და სასიამოვნოდ მისართმევი.",
     },
     {
-      name: "ტკბილი კარამელი",
+      name: "კარამელი",
       type: "coffee",
       category: "flavored-coffee",
       categoryLabel: "არომატული ყავა",
       tag: "ბრაზილია სანტოსი",
+      price: "13.50 ₾ / 100 გრ",
       description:
         "ტკბილი კარამელის არომატზე დამუშავებული ბრაზილია სანტოსის ყავა, მსუბუქად და სასიამოვნოდ მისართმევი.",
     },
@@ -290,15 +322,17 @@ document.addEventListener("DOMContentLoaded", () => {
       category: "flavored-coffee",
       categoryLabel: "არომატული ყავა",
       tag: "ბრაზილია სანტოსი",
+      price: "13.50 ₾ / 100 გრ",
       description:
         "ირლანდიური ნაღების არომატზე დამუშავებული ბრაზილია სანტოსის ყავა, მსუბუქად და სასიამოვნოდ მისართმევი.",
     },
     {
-      name: "ფრანგული ვანილი",
+      name: "ვანილი",
       type: "coffee",
       category: "flavored-coffee",
       categoryLabel: "არომატული ყავა",
       tag: "ბრაზილია სანტოსი",
+      price: "13.50 ₾ / 100 გრ",
       description:
         "ფრანგული ვანილის არომატზე დამუშავებული ბრაზილია სანტოსის ყავა, მსუბუქად და სასიამოვნოდ მისართმევი.",
     },
@@ -308,8 +342,19 @@ document.addEventListener("DOMContentLoaded", () => {
       category: "flavored-coffee",
       categoryLabel: "არომატული ყავა",
       tag: "ბრაზილია სანტოსი",
+      price: "13.50 ₾ / 100 გრ",
       description:
         "ტყის თხილის არომატზე დამუშავებული ბრაზილია სანტოსის ყავა, მსუბუქად და სასიამოვნოდ მისართმევი.",
+    },
+    {
+      name: "ფორთოხალი",
+      type: "coffee",
+      category: "flavored-coffee",
+      categoryLabel: "არომატული ყავა",
+      tag: "ბრაზილია სანტოსი",
+      price: "13.50 ₾ / 100 გრ",
+      description:
+        "ფორთოხლის არომატზე დამუშავებული ბრაზილია სანტოსის ყავა, მსუბუქად და სასიამოვნოდ მისართმევი.",
     },
 
     // ================= შავი ჩაი =================
@@ -319,6 +364,7 @@ document.addEventListener("DOMContentLoaded", () => {
       category: "black-tea",
       categoryLabel: "შავი ჩაი",
       tag: "კლასიკური",
+      price: "7.00 ₾ / 50 გრ",
       description:
         "შრი ლანკა — ყველაზე პოპულარული შავი ჩაი, საშუალო ინტენსივობის.",
     },
@@ -328,6 +374,7 @@ document.addEventListener("DOMContentLoaded", () => {
       category: "black-tea",
       categoryLabel: "შავი ჩაი",
       tag: "დაბალანსებული",
+      price: "8.50 ₾ / 50 გრ",
       description:
         "ცეილონის, ასამის და დარჯელინგის ნაზავი — დაბალანსებული გემოების ჩაი.",
     },
@@ -337,15 +384,8 @@ document.addEventListener("DOMContentLoaded", () => {
       category: "black-tea",
       categoryLabel: "შავი ჩაი",
       tag: "აფრიკა",
+      price: "8.50 ₾ / 50 გრ",
       description: "აფრიკა — ინტენსიური გემოს ჩაი რუანდას 11 მამულიდან.",
-    },
-    {
-      name: "კენია კაიმოსი",
-      type: "tea",
-      category: "black-tea",
-      categoryLabel: "შავი ჩაი",
-      tag: "აფრიკა",
-      description: "აფრიკა — ინტენსიური გემოს მაღალმთიანი შავი ჩაი.",
     },
     {
       name: "შავი ჩაი ბროწეულით",
@@ -353,6 +393,7 @@ document.addEventListener("DOMContentLoaded", () => {
       category: "black-tea",
       categoryLabel: "შავი ჩაი",
       tag: "დანამატებით",
+      price: "8.50 ₾ / 50 გრ",
       description: "შავი ჩაი + ბროწეულის წვენი + ასკილი + კარკადე.",
     },
     {
@@ -361,24 +402,18 @@ document.addEventListener("DOMContentLoaded", () => {
       category: "black-tea",
       categoryLabel: "შავი ჩაი",
       tag: "დანამატებით",
+      price: "8.50 ₾ / 50 გრ",
       description: "შავი ჩაი + ალუბლები.",
     },
     {
-      name: "ბერგამოტი (Earl Grey)",
+      name: "ბერგამოტი",
       type: "tea",
       category: "black-tea",
       categoryLabel: "შავი ჩაი",
       tag: "ციტრუსოვანი",
+      price: "",
       description:
         "შავი ჩაი + ბერგამოტის ექსტრაქტი — ნაზი ციტრუსოვანი ნოტებით.",
-    },
-    {
-      name: "ტროპიკული ცეცხლი",
-      type: "tea",
-      category: "black-tea",
-      categoryLabel: "შავი ჩაი",
-      tag: "დანამატებით",
-      description: "შავი ჩაი + ვარდის ფურცლები.",
     },
 
     // ================= მწვანე ჩაი =================
@@ -388,6 +423,7 @@ document.addEventListener("DOMContentLoaded", () => {
       category: "green-tea",
       categoryLabel: "მწვანე ჩაი",
       tag: "ჩინეთი",
+      price: "7.00 ₾ / 50 გრ",
       description:
         "ჩინეთი — ინტენსიური გემოს მწვანე ჩაი განსაკუთრებული, ხელით დახვევის დამუშავებით.",
     },
@@ -397,6 +433,7 @@ document.addEventListener("DOMContentLoaded", () => {
       category: "green-tea",
       categoryLabel: "მწვანე ჩაი",
       tag: "მსუბუქი",
+      price: "6.00 ₾ / 50 გრ",
       description:
         "ჩინეთი — მსუბუქი გემოს ჩაი, ცნობილი როგორც „ძვირფასი წარბი“.",
     },
@@ -406,15 +443,8 @@ document.addEventListener("DOMContentLoaded", () => {
       category: "green-tea",
       categoryLabel: "მწვანე ჩაი",
       tag: "დაბალანსებული",
+      price: "17.50 ₾ / 50 გრ",
       description: "ჩინეთი — დაბალანსებული გემოს კლასიკური მწვანე ჩაი.",
-    },
-    {
-      name: "მწვანე იუნანი",
-      type: "tea",
-      category: "green-tea",
-      categoryLabel: "მწვანე ჩაი",
-      tag: "უმაღლესი ხარისხი",
-      description: "ჩინეთი — უმაღლესი ხარისხის, მსუბუქი გემოს ჩაი.",
     },
     {
       name: "მწვანე ჩაი ჯინჯერით",
@@ -422,6 +452,7 @@ document.addEventListener("DOMContentLoaded", () => {
       category: "green-tea",
       categoryLabel: "მწვანე ჩაი",
       tag: "დანამატებით",
+      price: "9.00 ₾ / 50 გრ",
       description: "მწვანე ჩაი + ლიმონის ნაჭრები + ჯინჯერი + სტაფილო.",
     },
     {
@@ -430,6 +461,7 @@ document.addEventListener("DOMContentLoaded", () => {
       category: "green-tea",
       categoryLabel: "მწვანე ჩაი",
       tag: "დანამატებით",
+      price: "9.00 ₾ / 50 გრ",
       description: "მწვანე ჩაი + მანგოს კუბები + პაპაიას კუბები + გულყვითელა.",
     },
     {
@@ -438,6 +470,7 @@ document.addEventListener("DOMContentLoaded", () => {
       category: "green-tea",
       categoryLabel: "მწვანე ჩაი",
       tag: "ყვავილოვანი",
+      price: "9.00 ₾ / 50 გრ",
       description:
         "მწვანე ჩაი + ჟასმინის ფურცლები — დაბალანსებული და სურნელოვანი ნაზავი ფუძიანის პროვინციიდან.",
     },
@@ -447,17 +480,19 @@ document.addEventListener("DOMContentLoaded", () => {
       category: "green-tea",
       categoryLabel: "მწვანე ჩაი / ულუნი",
       tag: "რძის ორთქლზე",
+      price: "16.00 ₾ / 50 გრ",
       description:
         "მწვანე ჩაი დამუშავებული რძის ორთქლზე — ულუნისებრი დამუშავებით.",
     },
 
     // ================= მცენარეული ჩაი =================
     {
-      name: "როიბუში (წითელი / მწვანე)",
+      name: "როიბუში",
       type: "tea",
       category: "herbal-tea",
       categoryLabel: "მცენარეული ჩაი",
       tag: "უკოფეინო",
+      price: "8.50 ₾ / 50 გრ",
       description:
         "სამხრეთ აფრიკა — მდიდარია ანტიოქსიდანტებით, სრულიად უკოფეინო.",
     },
@@ -467,6 +502,7 @@ document.addEventListener("DOMContentLoaded", () => {
       category: "herbal-tea",
       categoryLabel: "მცენარეული ჩაი",
       tag: "უკოფეინო",
+      price: "9.00 ₾ / 50 გრ",
       description: "წითელი როიბუში + ციტრუსის ნაჭრები + ქაცვი.",
     },
     {
@@ -475,6 +511,7 @@ document.addEventListener("DOMContentLoaded", () => {
       category: "herbal-tea",
       categoryLabel: "მცენარეული ჩაი",
       tag: "უკოფეინო",
+      price: "9.50 ₾ / 50 გრ",
       description: "წითელი როიბუში + ჟოლო + ვანილის არომატი.",
     },
     {
@@ -483,6 +520,7 @@ document.addEventListener("DOMContentLoaded", () => {
       category: "herbal-tea",
       categoryLabel: "მცენარეული ჩაი",
       tag: "უკოფეინო",
+      price: "8.50 ₾ / 50 გრ",
       description: "წითელი როიბუში + ნუშის ნატეხები + ვარდის კოკრები/ფურცლები.",
     },
     {
@@ -491,6 +529,7 @@ document.addEventListener("DOMContentLoaded", () => {
       category: "herbal-tea",
       categoryLabel: "მცენარეული ჩაი",
       tag: "უკოფეინო",
+      price: "8.50 ₾ / 50 გრ",
       description: "მწვანე როიბუში + მანგოს ნაჭრები + სტაფილოს ნაჭრები.",
     },
     {
@@ -499,6 +538,7 @@ document.addEventListener("DOMContentLoaded", () => {
       category: "herbal-tea",
       categoryLabel: "მცენარეული ჩაი",
       tag: "დამამშვიდებელი",
+      price: "9.00 ₾ / 50 გრ",
       description: "ასკილი + ციტრუსის ნაჭრები + გვირილები + პიტნა.",
     },
     {
@@ -507,6 +547,7 @@ document.addEventListener("DOMContentLoaded", () => {
       category: "herbal-tea",
       categoryLabel: "მცენარეული ჩაი",
       tag: "ციტრუსოვანი",
+      price: "",
       description: "ფორთოხლის ნაჭრები + ვაშლის ნაჭრები + კარკადე.",
     },
     {
@@ -515,6 +556,7 @@ document.addEventListener("DOMContentLoaded", () => {
       category: "herbal-tea",
       categoryLabel: "მცენარეული ჩაი",
       tag: "უკოფეინო & ვიტამინი C",
+      price: "8.00 ₾ / 50 გრ",
       description:
         "ხასხასა წითელი ფერისა და ოდნავ მჟავე გემოს სასმელი. მდიდარია ანტიოქსიდანტებით, ბეტა-კაროტინითა და ვიტამინი C-ით. ხელს უწყობს წნევის, ქოლესტერინისა და სისხლში შაქრის რეგულირებას, ღვიძლის დეტოქსს და ანთების პრევენციას. (თუ იღებთ წნევის წამლებს, გაიარეთ კონსულტაცია ექიმთან).",
     },
@@ -526,6 +568,7 @@ document.addEventListener("DOMContentLoaded", () => {
       category: "fruit-tea",
       categoryLabel: "ხილის ჩაი",
       tag: "კარკადე",
+      price: "8.50 ₾ / 50 გრ",
       description: "კარკადე + ვარდის ფურცლები + ვაშლის ნაჭრები + ალუბლები.",
     },
     {
@@ -534,6 +577,7 @@ document.addEventListener("DOMContentLoaded", () => {
       category: "fruit-tea",
       categoryLabel: "ხილის ჩაი",
       tag: "კენკროვანი",
+      price: "8.50 ₾ / 50 გრ",
       description:
         "კენკრა + შავი მოცხარის ფოთლები + მოცვი + კარკადე + ვაშლის ნაჭრები.",
     },
@@ -543,6 +587,7 @@ document.addEventListener("DOMContentLoaded", () => {
       category: "fruit-tea",
       categoryLabel: "ხილის ჩაი",
       tag: "კენკროვანი",
+      price: "9.00 ₾ / 50 გრ",
       description:
         "შავი მოცხარი + მაყვალი + ჟოლო + კარკადე + მარწყვის ნაჭრები.",
     },
@@ -552,6 +597,7 @@ document.addEventListener("DOMContentLoaded", () => {
       category: "fruit-tea",
       categoryLabel: "ხილის ჩაი",
       tag: "კენკროვანი",
+      price: "9.00 ₾ / 50 გრ",
       description: "ანწლის ნაყოფი + ყურძენი + ქლიავი + კარკადე + თუთა + ჟოლო.",
     },
     {
@@ -560,15 +606,8 @@ document.addEventListener("DOMContentLoaded", () => {
       category: "fruit-tea",
       categoryLabel: "ხილის ჩაი",
       tag: "არომატული",
+      price: "9.00 ₾ / 50 გრ",
       description: "კარკადე + ასკილი + ყურძენი + დარიჩინის ჩხირები + მოცვი.",
-    },
-    {
-      name: "ნაღები რომით",
-      type: "tea",
-      category: "fruit-tea",
-      categoryLabel: "ხილის ჩაი",
-      tag: "დესერტული",
-      description: "კარკადე + ყურძნის ჩირი + მაყვალი + შავი კენკრა + ჟოლო.",
     },
     {
       name: "ხილის ბაღი",
@@ -576,6 +615,7 @@ document.addEventListener("DOMContentLoaded", () => {
       category: "fruit-tea",
       categoryLabel: "ხილის ჩაი",
       tag: "ციტრუსი",
+      price: "8.50 ₾ / 50 გრ",
       description: "კარკადე + ვარდის ფურცლები + ვაშლის ნაჭრები + ციტრუსი.",
     },
     {
@@ -584,6 +624,7 @@ document.addEventListener("DOMContentLoaded", () => {
       category: "fruit-tea",
       categoryLabel: "ხილის ჩაი",
       tag: "პიკანტური",
+      price: "9.00 ₾ / 50 გრ",
       description:
         "ვაშლის ჩირი + კარკადე + ასკილი + პერუს წიწაკა + მარწყვის ნაჭრები.",
     },
@@ -593,6 +634,7 @@ document.addEventListener("DOMContentLoaded", () => {
       category: "fruit-tea",
       categoryLabel: "ხილის ჩაი",
       tag: "გამაგრილებელი",
+      price: "9.00 ₾ / 50 გრ",
       description: "მარწყვის კუბები + პიტნა + ვაშლის ჩირი.",
     },
     {
@@ -601,6 +643,7 @@ document.addEventListener("DOMContentLoaded", () => {
       category: "fruit-tea",
       categoryLabel: "ხილის ჩაი",
       tag: "ტროპიკული",
+      price: "9.00 ₾ / 50 გრ",
       description:
         "კარკადე + ვარდის ფურცლები + მანგოს & ანანასის ნაჭრები + სტაფილო.",
     },
@@ -610,8 +653,18 @@ document.addEventListener("DOMContentLoaded", () => {
       category: "fruit-tea",
       categoryLabel: "ხილის ჩაი",
       tag: "მსუბუქი",
+      price: "9.00 ₾ / 50 გრ",
       description:
         "ვაშლის ნაჭრები + ლიმონის მცენარე/ვერბენა + ღიღილოს ფურცლები.",
+    },
+    {
+      name: "მზის ყვავილი",
+      type: "tea",
+      category: "fruit-tea",
+      categoryLabel: "ხილის ჩაი",
+      tag: "არომატული",
+      price: "9.00 ₾ / 50 გრ",
+      description: "არომატული ხილისა და ყვავილების გამორჩეული ნაზავი.",
     },
 
     // ================= სხვა / სპეციალური ჩაი =================
@@ -621,8 +674,19 @@ document.addEventListener("DOMContentLoaded", () => {
       category: "special-tea",
       categoryLabel: "პუ ერი",
       tag: "დაძველებული",
+      price: "9.50 ₾ / 50 გრ",
       description:
         "ჩინეთი — შავი ჩაი პუერისებრი დამუშავებით, ცნობილი როგორც ჩაის სამყაროს ვისკი.",
+    },
+    {
+      name: "ჩინური თეთრი დრაკონი",
+      type: "tea",
+      category: "special-tea",
+      categoryLabel: "თეთრი ჩაი",
+      tag: "პრემიუმ",
+      price: "16.00 ₾ / 50 გრ",
+      description:
+        "უმაღლესი ხარისხის ჩინური თეთრი ჩაი ნაზი, დახვეწილი გემოთი და არომატით.",
     },
   ];
 
@@ -641,15 +705,21 @@ document.addEventListener("DOMContentLoaded", () => {
   function createCard(item) {
     const card = document.createElement("div");
     card.className = "product-card";
+    const priceHtml = item.price
+      ? `<span class="product-price">${item.price}</span>`
+      : "";
     card.innerHTML = `
-            <div class="product-card-top">
-                <span class="product-badge">${item.categoryLabel}</span>
-                <span class="product-tag">${item.tag}</span>
-            </div>
-            <h3>${item.name}</h3>
-            <p>${item.description}</p>
-            <button type="button" class="card-more-btn">სრულად ნახვა →</button>
-        `;
+      <div class="product-card-top">
+        <span class="product-badge">${item.categoryLabel}</span>
+        <span class="product-tag">${item.tag}</span>
+      </div>
+      <h3>${item.name}</h3>
+      <p>${item.description}</p>
+      <div class="product-card-bottom">
+        <button type="button" class="card-more-btn">სრულად ნახვა →</button>
+        ${priceHtml}
+      </div>
+    `;
     card.addEventListener("click", () => openModal(item));
     return card;
   }
@@ -716,7 +786,9 @@ document.addEventListener("DOMContentLoaded", () => {
   function openModal(item) {
     document.getElementById("modalBadge").textContent = item.categoryLabel;
     document.getElementById("modalTitle").textContent = item.name;
-    document.getElementById("modalSubtitle").textContent = item.tag;
+    document.getElementById("modalSubtitle").textContent = item.price
+      ? `${item.tag}  •  ${item.price}`
+      : item.tag;
     document.getElementById("modalDesc").textContent = item.description;
     modal.classList.add("open");
   }
