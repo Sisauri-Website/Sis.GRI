@@ -1,0 +1,148 @@
+document.addEventListener("DOMContentLoaded", () => {
+  const translations = {
+    ka: {
+      // საერთო (ნავიგაცია და ფუტერი)
+      "nav.home": "მთავარი",
+      "nav.products": "პროდუქცია",
+      "nav.contact": "კონტაქტი",
+      "footer.copy": "&copy; 2026 Sisauri Grinders. ყველა უფლება დაცულია.",
+
+      // მთავარი გვერდი (index.html)
+      "hero.badge": "რჩეული ყავა & პრემიუმ ჩაი",
+      "hero.title": "აღმოაჩინე შენი იდეალური <span>გემოს პროფილი</span>",
+      "hero.desc":
+        "გაეცანი სხვადასხვა ყავის მარცვლებისა და ჩაის სახეობების დეტალურ დახასიათებას, არომატებსა და მომზადების რეკომენდაციებს.",
+      "hero.btnPrimary": "პროდუქციის ნახვა",
+      "hero.btnOutline": "გაიგე მეტი",
+      "cat.title": "რას გთავაზობთ",
+      "cat.subtitle": "აირჩიე კატეგორია და შეარჩიე სასურველი გემო",
+      "cat.coffeeTitle": "ყავის მარცვლები",
+      "cat.coffeeDesc":
+        "არაბიკასა და რობუსტას უნიკალური ნაზავები, მოხალვის ხარისხი, მჟავიანობის ბალანსი და გემოვნური ნოტები.",
+      "cat.coffeeLink": "ყავის კატალოგი →",
+      "cat.teaTitle": "ჩაის სახეობები",
+      "cat.teaDesc":
+        "შავი, მწვანე, ულუნი და ხილის არომატული ჩაი — დეტალური ინფორმაცია დაყენების ტემპერატურისა და დროის შესახებ.",
+      "cat.teaLink": "ჩაის კატალოგი →",
+      "about.title": "რატომ <span>Sisauri Grinders?</span>",
+      "about.desc":
+        "ჩვენ გვჯერა, რომ ყოველ ფინჯანს თავისი ისტორია და ხასიათი აქვს. ეს პლატფორმა შეიქმნა იმისთვის, რომ გაგიმარტივოთ არჩევანი და ზუსტად იცოდეთ, რა არომატები და თვისებები იმალება თითოეული მარცვლისა თუ ჩაის ფოთლის უკან.",
+      "about.li1": "✔ დეტალური გემოვნური პროფილები",
+      "about.li2": "✔ მოხალვისა და დაფქვის რეკომენდაციები",
+      "about.li3": "✔ მარტივი ფილტრაცია და ძიება",
+      "about.quote": "„სწორად შერჩეული ყავა დღის საუკეთესო დასაწყისია.“",
+
+      // პროდუქციის გვერდი (products.html)
+      "prod.title": "ჩვენი <span>პროდუქცია</span>",
+      "prod.desc":
+        "გაეცანი ყავის მარცვლების, საფირმო ნაზავებისა და ჩაის სახეობების დეტალურ დახასიათებას",
+      "prod.searchPlaceholder":
+        "მოძებნე ყავა, ჩაი ან გემო (მაგ: კენია, შოკოლადი, კარკადე)...",
+      "filter.all": "ყველა",
+      "filter.blend": "ყავის ნაზავები",
+      "filter.origin": "მონო-ყავები",
+      "filter.flavored": "არომატული / უკოფეინო",
+      "filter.blackTea": "შავი ჩაი",
+      "filter.greenTea": "მწვანე ჩაი",
+      "filter.herbalTea": "მცენარეული ჩაი",
+      "filter.fruitTea": "ხილის ჩაი",
+      "filter.specialTea": "სხვა ჩაი",
+      "group.coffee": "☕ ყავის მარცვლები და ნაზავები",
+      "group.tea": "🍵 ჩაის სახეობები",
+      "prod.noResults": "პროდუქტი ვერ მოიძებნა.",
+    },
+    en: {
+      // Common (Navigation & Footer)
+      "nav.home": "Home",
+      "nav.products": "Products",
+      "nav.contact": "Contact",
+      "footer.copy": "&copy; 2026 Sisauri Grinders. All rights reserved.",
+
+      // Home Page (index.html)
+      "hero.badge": "Selected Coffee & Premium Tea",
+      "hero.title": "Discover Your Ideal <span>Flavor Profile</span>",
+      "hero.desc":
+        "Explore detailed descriptions, aromas, and brewing recommendations for various coffee beans and tea varieties.",
+      "hero.btnPrimary": "View Products",
+      "hero.btnOutline": "Learn More",
+      "cat.title": "What We Offer",
+      "cat.subtitle": "Choose a category and find your preferred taste",
+      "cat.coffeeTitle": "Coffee Beans",
+      "cat.coffeeDesc":
+        "Unique Arabica and Robusta blends, roast levels, acidity balance, and tasting notes.",
+      "cat.coffeeLink": "Coffee Catalog →",
+      "cat.teaTitle": "Tea Varieties",
+      "cat.teaDesc":
+        "Black, green, oolong, and aromatic fruit teas — detailed information on brewing temperature and steeping time.",
+      "cat.teaLink": "Tea Catalog →",
+      "about.title": "Why <span>Sisauri Grinders?</span>",
+      "about.desc":
+        "We believe every cup has its own story and character. This platform was created to make your choice easier, so you know the exact aromas and notes hidden behind every bean and tea leaf.",
+      "about.li1": "✔ Detailed flavor profiles",
+      "about.li2": "✔ Roasting and grinding recommendations",
+      "about.li3": "✔ Easy filtering and search",
+      "about.quote": '"Properly selected coffee is the best start to the day."',
+
+      // Products Page (products.html)
+      "prod.title": "Our <span>Products</span>",
+      "prod.desc":
+        "Explore detailed descriptions of our coffee beans, signature blends, and tea varieties",
+      "prod.searchPlaceholder":
+        "Search coffee, tea, or flavor (e.g., Kenya, chocolate, hibiscus)...",
+      "filter.all": "All",
+      "filter.blend": "Coffee Blends",
+      "filter.origin": "Single-Origin",
+      "filter.flavored": "Flavored / Decaf",
+      "filter.blackTea": "Black Tea",
+      "filter.greenTea": "Green Tea",
+      "filter.herbalTea": "Herbal Tea",
+      "filter.fruitTea": "Fruit Tea",
+      "filter.specialTea": "Special Tea",
+      "group.coffee": "☕ Coffee Beans & Blends",
+      "group.tea": "🍵 Tea Varieties",
+      "prod.noResults": "No products found.",
+    },
+  };
+
+  function applyLanguage(lang) {
+    localStorage.setItem("siteLang", lang);
+    document.documentElement.lang = lang;
+
+    // ტექსტების შეცვლა
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.getAttribute("data-i18n");
+      if (translations[lang] && translations[lang][key]) {
+        el.innerHTML = translations[lang][key];
+      }
+    });
+
+    // ძიების ველის placeholder-ის შეცვლა
+    document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+      const key = el.getAttribute("data-i18n-placeholder");
+      if (translations[lang] && translations[lang][key]) {
+        el.setAttribute("placeholder", translations[lang][key]);
+      }
+    });
+
+    // აქტიური ღილაკის მონიშვნა (KA / EN)
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.lang === lang);
+    });
+
+    // სიგნალი products.js-სთვის, რომ მეორე ეტაპზე პროდუქტებიც გადაითარგმნოს
+    window.dispatchEvent(
+      new CustomEvent("languageChanged", { detail: { lang } }),
+    );
+  }
+
+  // ღილაკებზე დაჭერის მოსმენა
+  document.querySelectorAll(".lang-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      applyLanguage(btn.dataset.lang);
+    });
+  });
+
+  // საიტის გახსნისას ბოლოს არჩეული ენის ჩატვირთვა (ნაგულისხმევი: ქართული)
+  const savedLang = localStorage.getItem("siteLang") || "ka";
+  applyLanguage(savedLang);
+});

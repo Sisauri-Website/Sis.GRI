@@ -28,26 +28,88 @@
         <nav class="nav">
           <ul class="nav-list">
             <li>
-              <a href="index.html" class="nav-link" target="_blank">მთავარი</a>
+              <a
+                href="index.html"
+                class="nav-link"
+                target="_blank"
+                data-i18n="nav.home"
+                >მთავარი</a
+              >
             </li>
             <li>
-              <a href="products.html" class="nav-link active">პროდუქცია</a>
+              <a
+                href="products.html"
+                class="nav-link active"
+                data-i18n="nav.products"
+                >პროდუქცია</a
+              >
             </li>
             <li>
-              <a href="contact.html" class="nav-link" target="_blank"
+              <a
+                href="contact.html"
+                class="nav-link"
+                target="_blank"
+                data-i18n="nav.contact"
                 >კონტაქტი</a
               >
             </li>
           </ul>
         </nav>
+
+        <!-- ენის გადამრთველი დროშებით -->
+        <div class="lang-switcher" aria-label="Language switcher">
+          <button
+            type="button"
+            class="lang-btn active"
+            data-lang="ka"
+            title="ქართული"
+          >
+            <svg
+              class="flag-icon"
+              viewBox="0 0 30 20"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <rect width="30" height="20" fill="#FFFFFF" />
+              <rect x="13" width="4" height="20" fill="#FF0000" />
+              <rect y="8" width="30" height="4" fill="#FF0000" />
+              <path
+                d="M6.5 2.5h1v1.5H9v1H7.5v1.5h-1V5H5V4h1.5V2.5zm16 0h1v1.5H25v1h-1.5v1.5h-1V5H21V4h1.5V2.5zm-16 11h1v1.5H9v1H7.5v1.5h-1V16H5v-1h1.5v-1.5zm16 0h1v1.5H25v1h-1.5v1.5h-1V16H21v-1h1.5v-1.5z"
+                fill="#FF0000"
+              />
+            </svg>
+            <span>KA</span>
+          </button>
+          <button type="button" class="lang-btn" data-lang="en" title="English">
+            <svg
+              class="flag-icon"
+              viewBox="0 0 30 20"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <rect width="30" height="20" fill="#012169" />
+              <path
+                d="M0 0l30 20M30 0L0 20"
+                stroke="#FFFFFF"
+                stroke-width="4"
+              />
+              <path
+                d="M0 0l30 20M30 0L0 20"
+                stroke="#C8102E"
+                stroke-width="2"
+              />
+              <path d="M15 0v20M0 10h30" stroke="#FFFFFF" stroke-width="6" />
+              <path d="M15 0v20M0 10h30" stroke="#C8102E" stroke-width="3.5" />
+            </svg>
+            <span>EN</span>
+          </button>
+        </div>
       </div>
     </header>
 
     <!-- გვერდის სათაური -->
     <section class="page-hero">
       <div class="container">
-        <h1>ჩვენი <span>პროდუქცია</span></h1>
-        <p>
+        <h1 data-i18n="prod.title">ჩვენი <span>პროდუქცია</span></h1>
+        <p data-i18n="prod.desc">
           გაეცანი ყავის მარცვლების, საფირმო ნაზავებისა და ჩაის სახეობების
           დეტალურ დახასიათებას
         </p>
@@ -62,33 +124,72 @@
             type="text"
             id="searchInput"
             class="search-input"
+            data-i18n-placeholder="prod.searchPlaceholder"
             placeholder="მოძებნე ყავა, ჩაი ან გემო (მაგ: კენია, შოკოლადი, კარკადე)..."
           />
 
           <div class="filter-buttons" id="filterButtons">
-            <button class="filter-btn active" data-category="all">ყველა</button>
-            <button class="filter-btn" data-category="blend">
+            <button
+              class="filter-btn active"
+              data-category="all"
+              data-i18n="filter.all"
+            >
+              ყველა
+            </button>
+            <button
+              class="filter-btn"
+              data-category="blend"
+              data-i18n="filter.blend"
+            >
               ყავის ნაზავები
             </button>
-            <button class="filter-btn" data-category="origin">
+            <button
+              class="filter-btn"
+              data-category="origin"
+              data-i18n="filter.origin"
+            >
               მონო-ყავები
             </button>
-            <button class="filter-btn" data-category="flavored-coffee">
+            <button
+              class="filter-btn"
+              data-category="flavored-coffee"
+              data-i18n="filter.flavored"
+            >
               არომატული / უკოფეინო
             </button>
-            <button class="filter-btn" data-category="black-tea">
+            <button
+              class="filter-btn"
+              data-category="black-tea"
+              data-i18n="filter.blackTea"
+            >
               შავი ჩაი
             </button>
-            <button class="filter-btn" data-category="green-tea">
+            <button
+              class="filter-btn"
+              data-category="green-tea"
+              data-i18n="filter.greenTea"
+            >
               მწვანე ჩაი
             </button>
-            <button class="filter-btn" data-category="herbal-tea">
+            <button
+              class="filter-btn"
+              data-category="herbal-tea"
+              data-i18n="filter.herbalTea"
+            >
               მცენარეული ჩაი
             </button>
-            <button class="filter-btn" data-category="fruit-tea">
+            <button
+              class="filter-btn"
+              data-category="fruit-tea"
+              data-i18n="filter.fruitTea"
+            >
               ხილის ჩაი
             </button>
-            <button class="filter-btn" data-category="special-tea">
+            <button
+              class="filter-btn"
+              data-category="special-tea"
+              data-i18n="filter.specialTea"
+            >
               სხვა ჩაი
             </button>
           </div>
@@ -97,7 +198,7 @@
         <!-- ყავების სექცია -->
         <div class="catalog-group" id="coffee">
           <div class="group-header">
-            <h2>☕ ყავის მარცვლები და ნაზავები</h2>
+            <h2 data-i18n="group.coffee">☕ ყავის მარცვლები და ნაზავები</h2>
           </div>
           <div class="products-grid" id="coffeeGrid"></div>
         </div>
@@ -105,12 +206,17 @@
         <!-- ჩაების სექცია -->
         <div class="catalog-group" id="tea">
           <div class="group-header">
-            <h2>🍵 ჩაის სახეობები</h2>
+            <h2 data-i18n="group.tea">🍵 ჩაის სახეობები</h2>
           </div>
           <div class="products-grid" id="teaGrid"></div>
         </div>
 
-        <p class="no-results" id="noResults" style="display: none">
+        <p
+          class="no-results"
+          id="noResults"
+          style="display: none"
+          data-i18n="prod.noResults"
+        >
           პროდუქტი ვერ მოიძებნა.
         </p>
       </div>
@@ -130,10 +236,13 @@
     <!-- ფუტერი -->
     <footer class="footer">
       <div class="container footer-content">
-        <p>&copy; 2026 Sisauri Grinders. ყველა უფლება დაცულია.</p>
+        <p data-i18n="footer.copy">
+          &copy; 2026 Sisauri Grinders. ყველა უფლება დაცულია.
+        </p>
       </div>
     </footer>
 
+    <script src="js/lang.js"></script>
     <script src="js/products.js"></script>
   </body>
 </html>
