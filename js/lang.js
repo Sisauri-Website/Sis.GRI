@@ -5,7 +5,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "nav.home": "მთავარი",
       "nav.products": "პროდუქცია",
       "nav.contact": "კონტაქტი",
-      "footer.copy": "&copy; 2026 Sisauri Grinders. ყველა უფლება დაცულია.",
+      "footer.copy": "&copy; ავტორი - ნიკა არჯევანიძე",
 
       // მთავარი გვერდი (index.html)
       "hero.badge": "რჩეული ყავა & პრემიუმ ჩაი",
@@ -56,7 +56,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "nav.home": "Home",
       "nav.products": "Products",
       "nav.contact": "Contact",
-      "footer.copy": "&copy; 2026 Sisauri Grinders. All rights reserved.",
+      "footer.copy": "&copy; Author - Nika Arjevanidze",
 
       // Home Page (index.html)
       "hero.badge": "Selected Coffee & Premium Tea",
