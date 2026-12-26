@@ -300,8 +300,8 @@ document.addEventListener("DOMContentLoaded", () => {
       categoryLabelEn: "Single-Origin",
       tag: "შოკოლადი & თხილი",
       tagEn: "Chocolate & Nuts",
-      price: "",
-      priceEn: "",
+      price: "10.00 ₾ / 100 გრ",
+      priceEn: "10.00 ₾ / 100 g",
       description:
         "ხშირად სუმატრას და იავას მსგავსი არომატები ახასიათებს. ზოგადად, დაბალანსებული და ნოყიერი ყავაა, შოკოლადის და თხილოვანი ნოტების თანხლებით.",
       descriptionEn:
@@ -316,8 +316,8 @@ document.addEventListener("DOMContentLoaded", () => {
       categoryLabelEn: "Single-Origin",
       tag: "სპეც-რეზერვი",
       tagEn: "Special Reserve",
-      price: "",
-      priceEn: "",
+      price: "11.00 ₾ / 100 გრ",
+      priceEn: "11.00 ₾ / 100 g",
       description:
         "ბალი ჩვენი სპეც-რეზერვის ყავას წარმოადგენს. ახასიათებს მდიდრული, ეგზოტიკური გემოები და სქელი ტანი. სხვა ინდონეზიურ ყავებთან შედარებით, მეტად კომპლექსურია.",
       descriptionEn:
@@ -332,8 +332,8 @@ document.addEventListener("DOMContentLoaded", () => {
       categoryLabelEn: "Single-Origin",
       tag: "მუქი & სქელი ტანი",
       tagEn: "Dark & Full Body",
-      price: "",
-      priceEn: "",
+      price: "12.00 ₾ / 100 გრ",
+      priceEn: "12.00 ₾ / 100 g",
       description:
         "ტენიანი ჰავა სუმატრას განსაკუთრებულ არომატებს სძენს. გამოირჩევა საკმაოდ მუქი, სქელი ტანით, მცირედი მჟავიანობით და ეგზოტიკური გემოებით.",
       descriptionEn:
@@ -348,8 +348,8 @@ document.addEventListener("DOMContentLoaded", () => {
       categoryLabelEn: "Single-Origin",
       tag: "ოქროს მარცვალი",
       tagEn: "Golden Bean",
-      price: "",
-      priceEn: "",
+      price: "13.00 ₾ / 100 გრ",
+      priceEn: "13.00 ₾ / 100 g",
       description:
         "ყავების დედოფალი, ოქროს მარცვალი. არომატული, სქელი ტანის და ნაზად მისართმევი. გამოირჩევა მაღალი კოფეინით, მცირედი მჟავიანობით და თხილოვანი ნოტებით.",
       descriptionEn:
