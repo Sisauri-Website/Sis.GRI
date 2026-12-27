@@ -1123,6 +1123,7 @@ document.addEventListener("DOMContentLoaded", () => {
       name.includes("იტალიური") ||
       name.includes("ექსტრა") ||
       name.includes("გურმეტი") ||
+      name.includes("იავა") ||
       desc.includes("ძალიან ძლიერი") ||
       desc.includes("მაღალი ინტენსივობა")
     ) {
@@ -1132,7 +1133,6 @@ document.addEventListener("DOMContentLoaded", () => {
       name.includes("ეთიოპია") ||
       name.includes("კენია") ||
       name.includes("სუმატრა") ||
-      name.includes("იავა") ||
       name.includes("გვატემალა") ||
       desc.includes("მაღალი კოფეინ") ||
       desc.includes("სქელი ტანი")
