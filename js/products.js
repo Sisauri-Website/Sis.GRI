@@ -1091,6 +1091,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const teaGrid = document.getElementById("teaGrid");
   const noResults = document.getElementById("noResults");
   const searchInput = document.getElementById("searchInput");
+  const clearSearchBtn = document.getElementById("clearSearchBtn");
   const filterButtons = document.querySelectorAll(".filter-btn");
   const modal = document.getElementById("productModal");
   const modalClose = document.getElementById("modalClose");
@@ -1200,7 +1201,24 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   if (searchInput) {
-    searchInput.addEventListener("input", filterProducts);
+    searchInput.addEventListener("input", () => {
+      if (clearSearchBtn) {
+        clearSearchBtn.classList.toggle(
+          "show",
+          searchInput.value.trim().length > 0,
+        );
+      }
+      filterProducts();
+    });
+  }
+
+  if (clearSearchBtn && searchInput) {
+    clearSearchBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      clearSearchBtn.classList.remove("show");
+      searchInput.focus();
+      filterProducts();
+    });
   }
 
   function updateModalContent(item) {
@@ -1234,6 +1252,14 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   }
+
+  // მოდალის დახურვა Escape ღილაკით
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && modal && modal.classList.contains("open")) {
+      modal.classList.remove("open");
+      activeModalItem = null;
+    }
+  });
 
   // ენის გადართვის მოსმენა lang.js-დან
   window.addEventListener("languageChanged", (e) => {

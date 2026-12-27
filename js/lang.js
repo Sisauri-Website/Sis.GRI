@@ -171,4 +171,27 @@ document.addEventListener("DOMContentLoaded", () => {
   // საიტის გახსნისას ბოლოს არჩეული ენის ჩატვირთვა (ნაგულისხმევი: ქართული)
   const savedLang = localStorage.getItem("siteLang") || "ka";
   applyLanguage(savedLang);
+  // Dark / Light Mode გადამრთველი
+  const themeToggle = document.getElementById("themeToggle");
+
+  function applyTheme(theme) {
+    const isDark = theme === "dark";
+    document.body.classList.toggle("dark-mode", isDark);
+    if (themeToggle) {
+      themeToggle.textContent = isDark ? "☀️" : "🌙";
+    }
+    localStorage.setItem("siteTheme", theme);
+  }
+
+  const savedTheme = localStorage.getItem("siteTheme") || "light";
+  applyTheme(savedTheme);
+
+  if (themeToggle) {
+    themeToggle.addEventListener("click", () => {
+      const nextTheme = document.body.classList.contains("dark-mode")
+        ? "light"
+        : "dark";
+      applyTheme(nextTheme);
+    });
+  }
 });

@@ -49,50 +49,72 @@
           </ul>
         </nav>
 
-        <!-- ენის გადამრთველი დროშებით -->
-        <div class="lang-switcher" aria-label="Language switcher">
+        <div class="header-actions">
+          <!-- ენის გადამრთველი დროშებით -->
+          <div class="lang-switcher" aria-label="Language switcher">
+            <button
+              type="button"
+              class="lang-btn active"
+              data-lang="ka"
+              title="ქართული"
+            >
+              <svg
+                class="flag-icon"
+                viewBox="0 0 30 20"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <rect width="30" height="20" fill="#FFFFFF" />
+                <rect x="13" width="4" height="20" fill="#FF0000" />
+                <rect y="8" width="30" height="4" fill="#FF0000" />
+                <path
+                  d="M6.5 2.5h1v1.5H9v1H7.5v1.5h-1V5H5V4h1.5V2.5zm16 0h1v1.5H25v1h-1.5v1.5h-1V5H21V4h1.5V2.5zm-16 11h1v1.5H9v1H7.5v1.5h-1V16H5v-1h1.5v-1.5zm16 0h1v1.5H25v1h-1.5v1.5h-1V16H21v-1h1.5v-1.5z"
+                  fill="#FF0000"
+                />
+              </svg>
+              <span>KA</span>
+            </button>
+            <button
+              type="button"
+              class="lang-btn"
+              data-lang="en"
+              title="English"
+            >
+              <svg
+                class="flag-icon"
+                viewBox="0 0 30 20"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <rect width="30" height="20" fill="#012169" />
+                <path
+                  d="M0 0l30 20M30 0L0 20"
+                  stroke="#FFFFFF"
+                  stroke-width="4"
+                />
+                <path
+                  d="M0 0l30 20M30 0L0 20"
+                  stroke="#C8102E"
+                  stroke-width="2"
+                />
+                <path d="M15 0v20M0 10h30" stroke="#FFFFFF" stroke-width="6" />
+                <path
+                  d="M15 0v20M0 10h30"
+                  stroke="#C8102E"
+                  stroke-width="3.5"
+                />
+              </svg>
+              <span>EN</span>
+            </button>
+          </div>
+
+          <!-- თემის გადამრთველი -->
           <button
             type="button"
-            class="lang-btn active"
-            data-lang="ka"
-            title="ქართული"
+            id="themeToggle"
+            class="theme-toggle"
+            aria-label="თემის შეცვლა"
+            title="Dark / Light Mode"
           >
-            <svg
-              class="flag-icon"
-              viewBox="0 0 30 20"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <rect width="30" height="20" fill="#FFFFFF" />
-              <rect x="13" width="4" height="20" fill="#FF0000" />
-              <rect y="8" width="30" height="4" fill="#FF0000" />
-              <path
-                d="M6.5 2.5h1v1.5H9v1H7.5v1.5h-1V5H5V4h1.5V2.5zm16 0h1v1.5H25v1h-1.5v1.5h-1V5H21V4h1.5V2.5zm-16 11h1v1.5H9v1H7.5v1.5h-1V16H5v-1h1.5v-1.5zm16 0h1v1.5H25v1h-1.5v1.5h-1V16H21v-1h1.5v-1.5z"
-                fill="#FF0000"
-              />
-            </svg>
-            <span>KA</span>
-          </button>
-          <button type="button" class="lang-btn" data-lang="en" title="English">
-            <svg
-              class="flag-icon"
-              viewBox="0 0 30 20"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <rect width="30" height="20" fill="#012169" />
-              <path
-                d="M0 0l30 20M30 0L0 20"
-                stroke="#FFFFFF"
-                stroke-width="4"
-              />
-              <path
-                d="M0 0l30 20M30 0L0 20"
-                stroke="#C8102E"
-                stroke-width="2"
-              />
-              <path d="M15 0v20M0 10h30" stroke="#FFFFFF" stroke-width="6" />
-              <path d="M15 0v20M0 10h30" stroke="#C8102E" stroke-width="3.5" />
-            </svg>
-            <span>EN</span>
+            🌙
           </button>
         </div>
       </div>
@@ -282,7 +304,6 @@
 
         observeCards();
 
-        // თუ products.js-ში ფილტრი/ძიება განაახლებს ბარათებს, ახლებსაც დააკვირდეს
         const grids = document.querySelectorAll("#coffeeGrid, #teaGrid");
         grids.forEach((grid) => {
           new MutationObserver(observeCards).observe(grid, {
