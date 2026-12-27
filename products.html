@@ -131,27 +131,47 @@
       </div>
     </section>
 
-    <!-- ფილტრები და ძიება -->
+    <!-- ფილტრები, ძიება და დალაგება -->
     <section class="catalog-section">
       <div class="container">
         <div class="catalog-controls">
-          <div class="search-box">
-            <input
-              type="text"
-              id="searchInput"
-              class="search-input"
-              data-i18n-placeholder="prod.searchPlaceholder"
-              placeholder="მოძებნე ყავა, ჩაი ან გემო (მაგ: კენია, შოკოლადი, კარკადე)..."
-            />
-            <button
-              type="button"
-              id="clearSearchBtn"
-              class="search-clear-btn"
-              aria-label="ძიების გასუფთავება"
-              title="გასუფთავება"
-            >
-              &times;
-            </button>
+          <div class="search-sort-row">
+            <div class="search-box">
+              <input
+                type="text"
+                id="searchInput"
+                class="search-input"
+                data-i18n-placeholder="prod.searchPlaceholder"
+                placeholder="მოძებნე ყავა, ჩაი ან გემო (მაგ: კენია, შოკოლადი, კარკადე)..."
+              />
+              <button
+                type="button"
+                id="clearSearchBtn"
+                class="search-clear-btn"
+                aria-label="ძიების გასუფთავება"
+                title="გასუფთავება"
+              >
+                &times;
+              </button>
+            </div>
+
+            <select id="sortSelect" class="sort-select" aria-label="დალაგება">
+              <option value="default" data-i18n="sort.default">
+                დალაგება: ნაგულისხმევი
+              </option>
+              <option value="price-asc" data-i18n="sort.priceAsc">
+                ფასი: იაფიდან ძვირისკენ
+              </option>
+              <option value="price-desc" data-i18n="sort.priceDesc">
+                ფასი: ძვირიდან იაფისკენ
+              </option>
+              <option value="strength-desc" data-i18n="sort.strengthDesc">
+                სიძლიერე: ძლიერიდან სუსტისკენ
+              </option>
+              <option value="strength-asc" data-i18n="sort.strengthAsc">
+                სიძლიერე: სუსტიდან ძლიერისკენ
+              </option>
+            </select>
           </div>
 
           <div class="filter-buttons" id="filterButtons">

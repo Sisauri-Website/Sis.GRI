@@ -1091,6 +1091,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const teaGrid = document.getElementById("teaGrid");
   const noResults = document.getElementById("noResults");
   const searchInput = document.getElementById("searchInput");
+  const sortSelect = document.getElementById("sortSelect");
   const clearSearchBtn = document.getElementById("clearSearchBtn");
   const filterButtons = document.querySelectorAll(".filter-btn");
   const modal = document.getElementById("productModal");
@@ -1099,6 +1100,15 @@ document.addEventListener("DOMContentLoaded", () => {
   let currentCategory = "all";
   let currentLang = localStorage.getItem("siteLang") || "ka";
   let activeModalItem = null;
+  let currentSort = "default";
+
+  function parsePrice(priceStr) {
+    if (!priceStr) return null;
+    const match = String(priceStr)
+      .replace(",", ".")
+      .match(/[\d.]+/);
+    return match ? parseFloat(match[0]) : null;
+  }
   // ყავის სიმძლავრის / კოფეინის დონე (0-5)
   function getCoffeeStrength(item) {
     if (item.type !== "coffee") return null;
@@ -1249,6 +1259,32 @@ document.addEventListener("DOMContentLoaded", () => {
           item.categoryLabelEn.toLowerCase().includes(query));
       return matchCategory && matchSearch;
     });
+
+    if (currentSort === "price-asc" || currentSort === "price-desc") {
+      filtered.sort((a, b) => {
+        const priceA = parsePrice(a.price);
+        const priceB = parsePrice(b.price);
+        // ფასის გარეშე პროდუქტები ყოველთვის ბოლოში დარჩეს
+        if (priceA === null && priceB === null) return 0;
+        if (priceA === null) return 1;
+        if (priceB === null) return -1;
+        return currentSort === "price-asc" ? priceA - priceB : priceB - priceA;
+      });
+    } else if (
+      currentSort === "strength-asc" ||
+      currentSort === "strength-desc"
+    ) {
+      filtered.sort((a, b) => {
+        const strA = getCoffeeStrength(a);
+        const strB = getCoffeeStrength(b);
+        // ჩაი (რომელსაც სიძლიერის შკალა არ აქვს) ბოლოში დარჩეს
+        if (strA === null && strB === null) return 0;
+        if (strA === null) return 1;
+        if (strB === null) return -1;
+        return currentSort === "strength-asc" ? strA - strB : strB - strA;
+      });
+    }
+
     renderProducts(filtered);
   }
 
@@ -1262,6 +1298,12 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   if (searchInput) {
+    if (sortSelect) {
+      sortSelect.addEventListener("change", () => {
+        currentSort = sortSelect.value;
+        filterProducts();
+      });
+    }
     searchInput.addEventListener("input", () => {
       if (clearSearchBtn) {
         clearSearchBtn.classList.toggle(

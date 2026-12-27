@@ -50,6 +50,11 @@ document.addEventListener("DOMContentLoaded", () => {
       "group.coffee": "☕ ყავის მარცვლები და ნაზავები",
       "group.tea": "🍵 ჩაის სახეობები",
       "prod.noResults": "პროდუქტი ვერ მოიძებნა.",
+      "sort.default": "დალაგება: ნაგულისხმევი",
+      "sort.priceAsc": "ფასი: იაფიდან ძვირისკენ",
+      "sort.priceDesc": "ფასი: ძვირიდან იაფისკენ",
+      "sort.strengthDesc": "სიძლიერე: ძლიერიდან სუსტისკენ",
+      "sort.strengthAsc": "სიძლიერე: სუსტიდან ძლიერისკენ",
       // კონტაქტის გვერდი (contact.html)
       "contact.title": "დაგვიკავშირდით",
       "contact.desc":
@@ -114,6 +119,11 @@ document.addEventListener("DOMContentLoaded", () => {
       "group.coffee": "☕ Coffee Beans & Blends",
       "group.tea": "🍵 Tea Varieties",
       "prod.noResults": "No products found.",
+      "sort.default": "Sort: Default",
+      "sort.priceAsc": "Price: Low to High",
+      "sort.priceDesc": "Price: High to Low",
+      "sort.strengthDesc": "Strength: High to Low",
+      "sort.strengthAsc": "Strength: Low to High",
       // Contact Page (contact.html)
       "contact.title": "Contact Us",
       "contact.desc":

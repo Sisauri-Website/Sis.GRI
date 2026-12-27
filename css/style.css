@@ -1182,3 +1182,50 @@ body.dark-mode .strength-dot {
 body.dark-mode .strength-dot.filled {
   background-color: #c97ad0;
 }
+/* ================= ფასით დალაგების მენიუ ================= */
+.search-sort-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  width: 100%;
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.search-sort-row .search-box {
+  flex: 1 1 320px;
+  margin: 0;
+}
+
+.sort-select {
+  padding: 14px 18px;
+  border-radius: 50px;
+  border: 2px solid #dec2e0;
+  background-color: var(--white);
+  color: var(--dark-purple);
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+  transition: var(--transition);
+}
+
+.sort-select:focus,
+.sort-select:hover {
+  border-color: var(--primary-purple);
+}
+
+/* Dark Mode მხარდაჭერა */
+body.dark-mode .sort-select {
+  background-color: #231a26;
+  border-color: rgba(201, 122, 208, 0.35);
+  color: #f4eaf5;
+}
+
+body.dark-mode .sort-select:focus,
+body.dark-mode .sort-select:hover {
+  border-color: #c97ad0;
+}
