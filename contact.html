@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="ka">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>კონტაქტი | Sisauri Grinders</title>
+    <link rel="icon" type="image/jpeg" href="images/logo.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- ჰედერი -->
+    <header class="header">
+      <div class="container header-container">
+        <a href="index.html" class="logo">
+          <img
+            src="images/logo.jpg"
+            alt="Sisauri Grinders Logo"
+            class="logo-img"
+          />
+          <span class="logo-text">SISAURI <span>GRINDERS</span></span>
+        </a>
+
+        <nav class="nav">
+          <ul class="nav-list">
+            <li>
+              <a href="index.html" class="nav-link" data-i18n="nav.home"
+                >მთავარი</a
+              >
+            </li>
+            <li>
+              <a href="products.html" class="nav-link" data-i18n="nav.products"
+                >პროდუქცია</a
+              >
+            </li>
+            <li>
+              <a
+                href="contact.html"
+                class="nav-link active"
+                data-i18n="nav.contact"
+                >კონტაქტი</a
+              >
+            </li>
+          </ul>
+        </nav>
+
+        <!-- ენის გადამრთველი დროშებით -->
+        <div class="lang-switcher" aria-label="Language switcher">
+          <button
+            type="button"
+            class="lang-btn active"
+            data-lang="ka"
+            title="ქართული"
+          >
+            <svg
+              class="flag-icon"
+              viewBox="0 0 30 20"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <rect width="30" height="20" fill="#FFFFFF" />
+              <rect x="13" width="4" height="20" fill="#FF0000" />
+              <rect y="8" width="30" height="4" fill="#FF0000" />
+              <path
+                d="M6.5 2.5h1v1.5H9v1H7.5v1.5h-1V5H5V4h1.5V2.5zm16 0h1v1.5H25v1h-1.5v1.5h-1V5H21V4h1.5V2.5zm-16 11h1v1.5H9v1H7.5v1.5h-1V16H5v-1h1.5v-1.5zm16 0h1v1.5H25v1h-1.5v1.5h-1V16H21v-1h1.5v-1.5z"
+                fill="#FF0000"
+              />
+            </svg>
+            <span>KA</span>
+          </button>
+          <button type="button" class="lang-btn" data-lang="en" title="English">
+            <svg
+              class="flag-icon"
+              viewBox="0 0 30 20"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <rect width="30" height="20" fill="#012169" />
+              <path
+                d="M0 0l30 20M30 0L0 20"
+                stroke="#FFFFFF"
+                stroke-width="4"
+              />
+              <path
+                d="M0 0l30 20M30 0L0 20"
+                stroke="#C8102E"
+                stroke-width="2"
+              />
+              <path d="M15 0v20M0 10h30" stroke="#FFFFFF" stroke-width="6" />
+              <path d="M15 0v20M0 10h30" stroke="#C8102E" stroke-width="3.5" />
+            </svg>
+            <span>EN</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- გვერდის სათაური -->
+    <section class="page-hero">
+      <div class="container">
+        <h1 data-i18n="contact.title">დაგვიკავშირდით</h1>
+        <p data-i18n="contact.desc">
+          გაქვთ შეკითხვა ყავის, ჩაის ან შეკვეთის შესახებ? მოგვწერეთ ან
+          დაგვირეკეთ ნებისმიერ დროს
+        </p>
+      </div>
+    </section>
+
+    <!-- საკონტაქტო ბარათები -->
+    <section class="contact-section">
+      <div class="container">
+        <div class="contact-grid">
+          <!-- ტელეფონი -->
+          <a href="tel:0323888182" class="contact-card">
+            <div class="contact-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+                ></path>
+              </svg>
+            </div>
+            <h3 data-i18n="contact.phoneTitle">ტელეფონი</h3>
+            <p class="contact-value">032 388 81 82</p>
+            <span class="contact-action" data-i18n="contact.phoneAction"
+              >დარეკვა →</span
+            >
+          </a>
+
+          <!-- ელ.ფოსტა -->
+          <a href="mailto:sisaurigrinders@gmail.com" class="contact-card">
+            <div class="contact-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+            </div>
+            <h3 data-i18n="contact.emailTitle">ელ.ფოსტა</h3>
+            <p class="contact-value">sisaurigrinders@gmail.com</p>
+            <span class="contact-action" data-i18n="contact.emailAction"
+              >მოგვწერეთ →</span
+            >
+          </a>
+
+          <!-- Instagram -->
+          <a
+            href="https://www.instagram.com/sisauri_grinders/"
+            rel="noopener noreferrer"
+            class="contact-card"
+          >
+            <div class="contact-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                <path
+                  d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"
+                ></path>
+                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+              </svg>
+            </div>
+            <h3>Instagram</h3>
+            <p class="contact-value">@sisauri_grinders</p>
+            <span class="contact-action" data-i18n="contact.socialAction"
+              >გვერდზე გადასვლა →</span
+            >
+          </a>
+
+          <!-- Facebook -->
+          <a
+            href="https://www.facebook.com/sisaurigrinders"
+            rel="noopener noreferrer"
+            class="contact-card"
+          >
+            <div class="contact-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"
+                ></path>
+              </svg>
+            </div>
+            <h3>Facebook</h3>
+            <p class="contact-value">Sisauri Grinders</p>
+            <span class="contact-action" data-i18n="contact.socialAction"
+              >გვერდზე გადასვლა →</span
+            >
+          </a>
+
+          <!-- ფილიალები რუკაზე -->
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=Sisauri+Grinders+Tbilisi"
+            rel="noopener noreferrer"
+            class="contact-card contact-card-wide"
+          >
+            <div class="contact-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+            </div>
+            <h3 data-i18n="contact.branchesTitle">ჩვენი ფილიალები</h3>
+            <p class="contact-value" data-i18n="contact.branchesDesc">
+              იხილეთ ყველა ფილიალის მისამართი და სამუშაო საათები Google Maps-ზე
+            </p>
+            <span class="contact-action" data-i18n="contact.branchesAction"
+              >რუკაზე ნახვა →</span
+            >
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ფუტერი -->
+    <footer class="footer">
+      <div class="container footer-content">
+        <p data-i18n="footer.copy">
+          &copy; 2026 Sisauri Grinders. ყველა უფლება დაცულია.
+        </p>
+      </div>
+    </footer>
+
+    <script src="js/lang.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const revealObserver = new IntersectionObserver(
+          (entries, observer) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.1 },
+        );
+
+        const observeCards = () => {
+          document
+            .querySelectorAll(".product-card, .contact-card")
+            .forEach((el) => {
+              if (!el.classList.contains("reveal")) {
+                el.classList.add("reveal");
+                revealObserver.observe(el);
+              }
+            });
+        };
+
+        observeCards();
+
+        // თუ products.js-ში ფილტრი/ძიება განაახლებს ბარათებს, ახლებსაც დააკვირდეს
+        const grids = document.querySelectorAll("#coffeeGrid, #teaGrid");
+        grids.forEach((grid) => {
+          new MutationObserver(observeCards).observe(grid, {
+            childList: true,
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

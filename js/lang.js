@@ -50,6 +50,19 @@ document.addEventListener("DOMContentLoaded", () => {
       "group.coffee": "☕ ყავის მარცვლები და ნაზავები",
       "group.tea": "🍵 ჩაის სახეობები",
       "prod.noResults": "პროდუქტი ვერ მოიძებნა.",
+      // კონტაქტის გვერდი (contact.html)
+      "contact.title": "დაგვიკავშირდით",
+      "contact.desc":
+        "გაქვთ შეკითხვა ყავის, ჩაის ან შეკვეთის შესახებ? მოგვწერეთ ან დაგვირეკეთ ნებისმიერ დროს",
+      "contact.phoneTitle": "ტელეფონი",
+      "contact.phoneAction": "დარეკვა →",
+      "contact.emailTitle": "ელ.ფოსტა",
+      "contact.emailAction": "მოგვწერეთ →",
+      "contact.socialAction": "გვერდზე გადასვლა →",
+      "contact.branchesTitle": "ჩვენი ფილიალები",
+      "contact.branchesDesc":
+        "იხილეთ ყველა ფილიალის მისამართი და სამუშაო საათები Google Maps-ზე",
+      "contact.branchesAction": "რუკაზე ნახვა →",
     },
     en: {
       // Common (Navigation & Footer)
@@ -101,6 +114,19 @@ document.addEventListener("DOMContentLoaded", () => {
       "group.coffee": "☕ Coffee Beans & Blends",
       "group.tea": "🍵 Tea Varieties",
       "prod.noResults": "No products found.",
+      // Contact Page (contact.html)
+      "contact.title": "Contact Us",
+      "contact.desc":
+        "Have a question about our coffee, tea, or an order? Call or message us anytime",
+      "contact.phoneTitle": "Phone",
+      "contact.phoneAction": "Call now →",
+      "contact.emailTitle": "Email",
+      "contact.emailAction": "Send email →",
+      "contact.socialAction": "Visit page →",
+      "contact.branchesTitle": "Our Branches",
+      "contact.branchesDesc":
+        "View all branch addresses and opening hours on Google Maps",
+      "contact.branchesAction": "View on map →",
     },
   };
 

@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>პროდუქცია | Sisauri Grinders</title>
+    <link rel="icon" type="image/jpeg" href="images/logo.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -28,11 +29,7 @@
         <nav class="nav">
           <ul class="nav-list">
             <li>
-              <a
-                href="index.html"
-                class="nav-link"
-                target="_blank"
-                data-i18n="nav.home"
+              <a href="index.html" class="nav-link" data-i18n="nav.home"
                 >მთავარი</a
               >
             </li>
@@ -45,11 +42,7 @@
               >
             </li>
             <li>
-              <a
-                href="contact.html"
-                class="nav-link"
-                target="_blank"
-                data-i18n="nav.contact"
+              <a href="contact.html" class="nav-link" data-i18n="nav.contact"
                 >კონტაქტი</a
               >
             </li>
@@ -244,5 +237,67 @@
 
     <script src="js/lang.js"></script>
     <script src="js/products.js"></script>
+    <!-- Back to Top ღილაკი -->
+    <button
+      type="button"
+      id="backToTopBtn"
+      class="back-to-top"
+      aria-label="ზემოთ დაბრუნება"
+      title="ზემოთ დაბრუნება"
+    >
+      ↑
+    </button>
+
+    <script>
+      const backToTopBtn = document.getElementById("backToTopBtn");
+
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 300) {
+          backToTopBtn.classList.add("show");
+        } else {
+          backToTopBtn.classList.remove("show");
+        }
+      });
+
+      backToTopBtn.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    </script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const revealObserver = new IntersectionObserver(
+          (entries, observer) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.1 },
+        );
+
+        const observeCards = () => {
+          document
+            .querySelectorAll(".product-card, .contact-card")
+            .forEach((el) => {
+              if (!el.classList.contains("reveal")) {
+                el.classList.add("reveal");
+                revealObserver.observe(el);
+              }
+            });
+        };
+
+        observeCards();
+
+        // თუ products.js-ში ფილტრი/ძიება განაახლებს ბარათებს, ახლებსაც დააკვირდეს
+        const grids = document.querySelectorAll("#coffeeGrid, #teaGrid");
+        grids.forEach((grid) => {
+          new MutationObserver(observeCards).observe(grid, {
+            childList: true,
+          });
+        });
+      });
+    </script>
   </body>
 </html>
