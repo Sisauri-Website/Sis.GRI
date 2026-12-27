@@ -1131,3 +1131,54 @@ body.dark-mode .group-header {
 body.dark-mode .product-card-bottom {
   border-top-color: rgba(201, 122, 208, 0.14);
 }
+/* ================= სიმძლავრის / კოფეინის შკალა ================= */
+.strength-meter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.strength-dots {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.strength-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: #dec2e0;
+  transition: var(--transition);
+}
+
+.strength-dot.filled {
+  background-color: var(--primary-purple);
+}
+
+/* მოდალში ოდნავ უფრო დიდი */
+.modal-strength {
+  margin-bottom: 16px;
+  font-size: 0.9rem;
+}
+
+.modal-strength .strength-dot {
+  width: 11px;
+  height: 11px;
+}
+
+/* Dark Mode მხარდაჭერა */
+body.dark-mode .strength-meter {
+  color: #c8b6cc;
+}
+
+body.dark-mode .strength-dot {
+  background-color: rgba(201, 122, 208, 0.22);
+}
+
+body.dark-mode .strength-dot.filled {
+  background-color: #c97ad0;
+}

@@ -1099,6 +1099,66 @@ document.addEventListener("DOMContentLoaded", () => {
   let currentCategory = "all";
   let currentLang = localStorage.getItem("siteLang") || "ka";
   let activeModalItem = null;
+  // ყავის სიმძლავრის / კოფეინის დონე (0-5)
+  function getCoffeeStrength(item) {
+    if (item.type !== "coffee") return null;
+    if (typeof item.strength === "number") return item.strength;
+
+    const name = item.name.toLowerCase();
+    const desc = (item.description || "").toLowerCase();
+
+    if (name.includes("უკოფეინო")) return 0;
+    if (
+      name.includes("ესპრესო") ||
+      name.includes("იტალიური") ||
+      name.includes("ექსტრა") ||
+      name.includes("გურმეტი") ||
+      desc.includes("ძალიან ძლიერი") ||
+      desc.includes("მაღალი ინტენსივობა")
+    ) {
+      return 5;
+    }
+    if (
+      name.includes("ეთიოპია") ||
+      name.includes("კენია") ||
+      name.includes("სუმატრა") ||
+      name.includes("იავა") ||
+      name.includes("გვატემალა") ||
+      desc.includes("მაღალი კოფეინ") ||
+      desc.includes("სქელი ტანი")
+    ) {
+      return 4;
+    }
+    if (
+      name.includes("ბრაზილია") ||
+      name.includes("ბერძნული") ||
+      name.includes("სისაური ბლენდი") ||
+      name.includes("ფრანგული") ||
+      item.category === "flavored-coffee" ||
+      desc.includes("ყველაზე ნაკლები კოფეინ")
+    ) {
+      return 2;
+    }
+    return 3;
+  }
+
+  function renderStrengthHtml(item, extraClass = "") {
+    const level = getCoffeeStrength(item);
+    if (level === null) return "";
+
+    const label = currentLang === "en" ? "Strength:" : "სიძლიერე:";
+    let dots = "";
+    for (let i = 1; i <= 5; i++) {
+      dots += `<span class="strength-dot ${i <= level ? "filled" : ""}"></span>`;
+    }
+
+    return `
+      <div class="strength-meter ${extraClass}" aria-label="${label} ${level}/5">
+        <span>${label}</span>
+        <div class="strength-dots">${dots}</div>
+      </div>
+    `;
+  }
 
   function getLocalized(item) {
     const isEn = currentLang === "en";
@@ -1129,6 +1189,7 @@ document.addEventListener("DOMContentLoaded", () => {
         <span class="product-tag">${loc.tag}</span>
       </div>
       <h3>${loc.name}</h3>
+      ${renderStrengthHtml(item)}
       <p>${loc.description}</p>
       <div class="product-card-bottom">
         <button type="button" class="card-more-btn">${loc.moreText}</button>
@@ -1228,6 +1289,17 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("modalSubtitle").textContent = loc.price
       ? `${loc.tag}  •  ${loc.price}`
       : loc.tag;
+    const modalSubtitleEl = document.getElementById("modalSubtitle");
+    const existingStrength = document.getElementById("modalStrengthBox");
+    if (existingStrength) existingStrength.remove();
+
+    const strengthHtml = renderStrengthHtml(item, "modal-strength");
+    if (strengthHtml && modalSubtitleEl) {
+      modalSubtitleEl.insertAdjacentHTML(
+        "afterend",
+        `<div id="modalStrengthBox">${strengthHtml}</div>`,
+      );
+    }
     document.getElementById("modalDesc").textContent = loc.description;
   }
 
