@@ -1090,6 +1090,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const coffeeGrid = document.getElementById("coffeeGrid");
   const teaGrid = document.getElementById("teaGrid");
   const noResults = document.getElementById("noResults");
+  const resultsCount = document.getElementById("resultsCount");
   const searchInput = document.getElementById("searchInput");
   const sortSelect = document.getElementById("sortSelect");
   const clearSearchBtn = document.getElementById("clearSearchBtn");
@@ -1211,6 +1212,14 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function renderProducts(list) {
+    if (resultsCount) {
+      const count = list.length;
+      if (currentLang === "en") {
+        resultsCount.textContent = `Found: ${count} ${count === 1 ? "product" : "products"}`;
+      } else {
+        resultsCount.textContent = `ნაპოვნია: ${count} პროდუქტი`;
+      }
+    }
     coffeeGrid.innerHTML = "";
     teaGrid.innerHTML = "";
 

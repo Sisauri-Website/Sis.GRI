@@ -1307,3 +1307,16 @@ body.dark-mode .weight-btn.active {
 body.dark-mode .weight-total {
   color: #f0c9f5;
 }
+/* ================= შედეგების მთვლელი ================= */
+.results-count {
+  text-align: center;
+  margin-top: 14px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--primary-purple);
+  opacity: 0.9;
+}
+
+body.dark-mode .results-count {
+  color: #e8b8ed;
+}
