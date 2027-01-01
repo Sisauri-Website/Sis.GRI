@@ -2327,74 +2327,25 @@ body.dark-mode .product-card.is-tea::after {
 .product-card.is-tea:hover::after {
   opacity: 0.16;
 }
-/* ================= გვერდის ფონის განახლება (გრიდის ნაცვლად — ყავის ბუტიკის ატმოსფერო) ================= */
+/* ================= ყავის ბუტიკის მდიდრული ფონი (საბოლოო გასწორებული) ================= */
 
-/* Light Mode — თბილი კრემისფერი + რბილი იისფერი და ოქროსფერი ნათება */
-body {
-  background-color: #faf7fb;
-  background-image:
-    radial-gradient(
-      circle at 12% 18%,
-      rgba(216, 111, 224, 0.1) 0%,
-      transparent 42%
-    ),
-    radial-gradient(
-      circle at 88% 28%,
-      rgba(212, 175, 55, 0.08) 0%,
-      transparent 40%
-    ),
-    radial-gradient(
-      circle at 50% 82%,
-      rgba(111, 78, 55, 0.07) 0%,
-      transparent 48%
-    );
-  background-attachment: fixed;
-  background-size: 100% 100%;
-}
-
-/* Dark Mode — ღრმა ესპრესო-იისფერი ბაზა და რბილი თბილი ნათებები */
-body.dark-mode {
-  background-color: #140e18;
-  background-image:
-    radial-gradient(
-      circle at 15% 15%,
-      rgba(169, 69, 176, 0.16) 0%,
-      transparent 45%
-    ),
-    radial-gradient(
-      circle at 85% 30%,
-      rgba(212, 175, 55, 0.09) 0%,
-      transparent 42%
-    ),
-    radial-gradient(
-      circle at 45% 85%,
-      rgba(111, 78, 55, 0.14) 0%,
-      transparent 50%
-    );
-  background-attachment: fixed;
-  background-size: 100% 100%;
-}
-
-/* თუ გრიდი ცალკე სექციას ან კონტეინერს ადევს, ეგეც რომ მოიხსნას */
+/* 1. სექციები გავხადოთ გამჭვირვალე, რომ body-ს ფონი და მარცვლები გამოჩნდეს */
 main,
-.products-section,
-.catalog-section {
-  background-image: none;
-}
-/* ================= გრიდის სრულად მოხსნა და თბილი ორგანული ფონი ================= */
-html,
-body,
-body::before,
-body::after,
-main,
-.products-section,
+.categories,
+.about,
 .catalog-section,
+.contact-section,
+.products-section,
 .hero + section {
+  background-color: transparent !important;
   background-image: none !important;
+  position: relative;
+  z-index: 1;
 }
 
-/* Light Mode — თბილი, სუფთა ფონი ნაზი იისფერი და ოქროსფერი ნათებებით */
+/* 2. body-ს ძირითადი ფერი და თბილი განათებები */
 body {
+  position: relative;
   background-color: #faf7fb !important;
   background-image:
     radial-gradient(
@@ -2411,17 +2362,10 @@ body {
       circle at 50% 82%,
       rgba(111, 78, 55, 0.08) 0%,
       transparent 50%
-    ),
-    radial-gradient(
-      circle at 80% 90%,
-      rgba(169, 69, 176, 0.07) 0%,
-      transparent 40%
     ) !important;
   background-attachment: fixed !important;
-  background-size: 100% 100% !important;
 }
 
-/* Dark Mode — ღრმა ესპრესო-იისფერი ფონი (იგივე კარგი ფერი, ოღონდ გრიდის გარეშე) */
 body.dark-mode {
   background-color: #140e18 !important;
   background-image:
@@ -2439,12 +2383,31 @@ body.dark-mode {
       circle at 45% 85%,
       rgba(111, 78, 55, 0.15) 0%,
       transparent 52%
-    ),
-    radial-gradient(
-      circle at 80% 90%,
-      rgba(169, 69, 176, 0.08) 0%,
-      transparent 42%
     ) !important;
   background-attachment: fixed !important;
-  background-size: 100% 100% !important;
+}
+
+/* 3. ნაზად გაფანტული ყავის მარცვლები, ფოთლები და არომატის ტალღები */
+body::before {
+  content: "" !important;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  opacity: 0.09 !important;
+  background-repeat: repeat !important;
+  background-size: 320px 320px !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160' fill='none' stroke='%236f4e37' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate(20, 25) rotate(25)'%3E%3Cellipse cx='15' cy='20' rx='9' ry='14'/%3E%3Cpath d='M15 6 C10 14, 20 26, 15 34'/%3E%3C/g%3E%3Cg transform='translate(125, 45) rotate(-35)'%3E%3Cellipse cx='15' cy='20' rx='8' ry='13'/%3E%3Cpath d='M15 7 C11 15, 19 25, 15 33'/%3E%3C/g%3E%3Cg transform='translate(115, 115) rotate(45)'%3E%3Cpath d='M25 5 C13 5, 5 13, 5 25 C17 25, 25 17, 25 5 Z'/%3E%3Cpath d='M5 25 L18 12'/%3E%3C/g%3E%3Cg transform='translate(35, 120) rotate(15)'%3E%3Cellipse cx='12' cy='16' rx='6' ry='10'/%3E%3Cpath d='M12 6 C9 12, 15 20, 12 26'/%3E%3C/g%3E%3Cpath d='M75 15 C85 22, 65 32, 80 42 C92 52, 70 62, 85 70' stroke-dasharray='3 3'/%3E%3Cpath d='M75 135 L77 139 L81 140 L77 141 L75 145 L73 141 L69 140 L73 139 Z' fill='%236f4e37' stroke='none'/%3E%3C/svg%3E") !important;
+}
+
+body.dark-mode::before {
+  opacity: 0.11 !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160' fill='none' stroke='%23d4af37' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate(20, 25) rotate(25)'%3E%3Cellipse cx='15' cy='20' rx='9' ry='14'/%3E%3Cpath d='M15 6 C10 14, 20 26, 15 34'/%3E%3C/g%3E%3Cg transform='translate(125, 45) rotate(-35)'%3E%3Cellipse cx='15' cy='20' rx='8' ry='13'/%3E%3Cpath d='M15 7 C11 15, 19 25, 15 33'/%3E%3C/g%3E%3Cg transform='translate(115, 115) rotate(45)'%3E%3Cpath d='M25 5 C13 5, 5 13, 5 25 C17 25, 25 17, 25 5 Z'/%3E%3Cpath d='M5 25 L18 12'/%3E%3C/g%3E%3Cg transform='translate(35, 120) rotate(15)'%3E%3Cellipse cx='12' cy='16' rx='6' ry='10'/%3E%3Cpath d='M12 6 C9 12, 15 20, 12 26'/%3E%3C/g%3E%3Cpath d='M75 15 C85 22, 65 32, 80 42 C92 52, 70 62, 85 70' stroke-dasharray='3 3'/%3E%3Cpath d='M75 135 L77 139 L81 140 L77 141 L75 145 L73 141 L69 140 L73 139 Z' fill='%23d4af37' stroke='none'/%3E%3C/svg%3E") !important;
+}
+
+/* 4. კონტენტი, ჰედერი და ფუტერი ყოველთვის ფონზე ზემოთ */
+header,
+footer {
+  position: relative;
+  z-index: 2;
 }
