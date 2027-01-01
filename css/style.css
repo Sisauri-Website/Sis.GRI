@@ -2170,3 +2170,214 @@ body.dark-mode .stats-grid {
   opacity: 1;
   transform: translateY(0);
 }
+/* ================= Back to Top პროგრესის წრე ================= */
+#backToTopProgress {
+  position: fixed;
+  right: 26px;
+  bottom: 26px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: conic-gradient(
+    #d4af37 calc(var(--scroll-progress, 0) * 1%),
+    rgba(169, 69, 176, 0.22) 0
+  );
+  box-shadow: 0 8px 22px rgba(42, 18, 48, 0.28);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px) scale(0.9);
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.25s ease;
+}
+
+#backToTopProgress.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+#backToTopProgress:hover {
+  transform: translateY(-4px) scale(1.06);
+  box-shadow: 0 12px 28px rgba(169, 69, 176, 0.4);
+}
+
+/* შიდა წრე და ისარი */
+#backToTopProgress::before {
+  content: "↑";
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: linear-gradient(135deg, #2d1236 0%, #5a2263 100%);
+}
+
+body.dark-mode #backToTopProgress::before {
+  background: linear-gradient(135deg, #1d1424 0%, #3d1c45 100%);
+  color: #f3d69c;
+}
+
+/* ძველი სტატიკური Back to Top ღილაკი თუ გაქვს HTML-ში, რომ არ გადაეფაროს */
+.back-to-top,
+#backToTop {
+  display: none !important;
+}
+
+@media (max-width: 768px) {
+  #backToTopProgress {
+    right: 18px;
+    bottom: 18px;
+    width: 46px;
+    height: 46px;
+  }
+  #backToTopProgress::before {
+    width: 38px;
+    height: 38px;
+    font-size: 1.15rem;
+  }
+}
+/* ================= პროდუქტის ბარათების ყავის თემატური ფონი ================= */
+.product-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(145deg, #fffdf9 0%, #f6efe9 55%, #f3eaf5 100%);
+  border: 1px solid rgba(111, 78, 55, 0.16);
+}
+
+/* Dark Mode — მუქი მოხალული ესპრესო + იისფერი ბაზა */
+body.dark-mode .product-card {
+  background: linear-gradient(145deg, #241920 0%, #1d1421 58%, #18101c 100%);
+  border-color: rgba(212, 175, 55, 0.16);
+}
+
+/* მსუბუქი ყავის მარცვლის Watermark მარჯვენა ქვედა/ზედა კუთხეში */
+.product-card::after {
+  content: "";
+  position: absolute;
+  right: -18px;
+  bottom: 24px;
+  width: 115px;
+  height: 115px;
+  background-repeat: no-repeat;
+  background-size: contain;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.06;
+  transform: rotate(-18deg);
+  transition:
+    transform 0.4s ease,
+    opacity 0.4s ease;
+  /* სუფთა SVG ყავის მარცვლის კონტური */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%236f4e37' stroke-width='2.6' stroke-linecap='round'%3E%3Cellipse cx='32' cy='32' rx='18' ry='25'/%3E%3Cpath d='M32 8 C24 22, 40 42, 32 56'/%3E%3C/svg%3E");
+}
+
+/* Dark Mode-ში თბილი ოქროსფერ-კრემისფერი მარცვალი */
+body.dark-mode .product-card::after {
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%23d4af37' stroke-width='2.5' stroke-linecap='round'%3E%3Cellipse cx='32' cy='32' rx='18' ry='25'/%3E%3Cpath d='M32 8 C24 22, 40 42, 32 56'/%3E%3C/svg%3E");
+}
+
+/* ჰოვერზე მარცვალი ოდნავ ამოძრავდება და მკაფიო ხდება */
+.product-card:hover::after {
+  opacity: 0.13;
+  transform: rotate(-6deg) scale(1.06);
+}
+
+/* ტექსტი და ღილაკები ყოველთვის ფონზე ზემოთ დარჩეს */
+.product-card > * {
+  position: relative;
+  z-index: 1;
+}
+/* ================= ჩაის ბარათების თემატური ფონი და ფოთლის Watermark ================= */
+.product-card.is-tea {
+  background: linear-gradient(145deg, #f8fcf7 0%, #edf6ee 55%, #f3eaf5 100%);
+  border-color: rgba(74, 124, 89, 0.2);
+}
+
+body.dark-mode .product-card.is-tea {
+  background: linear-gradient(145deg, #16211c 0%, #161820 58%, #18101c 100%);
+  border-color: rgba(114, 179, 134, 0.2);
+}
+
+/* ჩაის ფოთლის SVG კონტური ყავის მარცვლის ნაცვლად */
+.product-card.is-tea::after {
+  opacity: 0.08;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%234a7c59' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M52 12 C28 12, 12 28, 12 52 C36 52, 52 36, 52 12 Z'/%3E%3Cpath d='M12 52 L38 26'/%3E%3C/svg%3E");
+}
+
+body.dark-mode .product-card.is-tea::after {
+  opacity: 0.09;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%2388c999' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M52 12 C28 12, 12 28, 12 52 C36 52, 52 36, 52 12 Z'/%3E%3Cpath d='M12 52 L38 26'/%3E%3C/svg%3E");
+}
+
+.product-card.is-tea:hover::after {
+  opacity: 0.16;
+}
+/* ================= გვერდის ფონის განახლება (გრიდის ნაცვლად — ყავის ბუტიკის ატმოსფერო) ================= */
+
+/* Light Mode — თბილი კრემისფერი + რბილი იისფერი და ოქროსფერი ნათება */
+body {
+  background-color: #faf7fb;
+  background-image:
+    radial-gradient(
+      circle at 12% 18%,
+      rgba(216, 111, 224, 0.1) 0%,
+      transparent 42%
+    ),
+    radial-gradient(
+      circle at 88% 28%,
+      rgba(212, 175, 55, 0.08) 0%,
+      transparent 40%
+    ),
+    radial-gradient(
+      circle at 50% 82%,
+      rgba(111, 78, 55, 0.07) 0%,
+      transparent 48%
+    );
+  background-attachment: fixed;
+  background-size: 100% 100%;
+}
+
+/* Dark Mode — ღრმა ესპრესო-იისფერი ბაზა და რბილი თბილი ნათებები */
+body.dark-mode {
+  background-color: #140e18;
+  background-image:
+    radial-gradient(
+      circle at 15% 15%,
+      rgba(169, 69, 176, 0.16) 0%,
+      transparent 45%
+    ),
+    radial-gradient(
+      circle at 85% 30%,
+      rgba(212, 175, 55, 0.09) 0%,
+      transparent 42%
+    ),
+    radial-gradient(
+      circle at 45% 85%,
+      rgba(111, 78, 55, 0.14) 0%,
+      transparent 50%
+    );
+  background-attachment: fixed;
+  background-size: 100% 100%;
+}
+
+/* თუ გრიდი ცალკე სექციას ან კონტეინერს ადევს, ეგეც რომ მოიხსნას */
+main,
+.products-section,
+.catalog-section {
+  background-image: none;
+}

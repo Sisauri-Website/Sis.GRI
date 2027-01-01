@@ -294,4 +294,59 @@ document.addEventListener("DOMContentLoaded", () => {
     const currentLang = localStorage.getItem("siteLang") || "ka";
     applyLanguage(currentLang);
   }
+  // Back to Top ღილაკი პროგრესის წრით
+  if (!document.getElementById("backToTopProgress")) {
+    const topBtn = document.createElement("button");
+    topBtn.id = "backToTopProgress";
+    topBtn.type = "button";
+    topBtn.setAttribute("aria-label", "Back to top");
+    topBtn.title = "ზემოთ ასვლა";
+    document.body.appendChild(topBtn);
+
+    const updateTopBtn = () => {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight =
+        document.documentElement.scrollHeight -
+        document.documentElement.clientHeight;
+      const percent =
+        docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+
+      topBtn.style.setProperty("--scroll-progress", percent.toFixed(1));
+      topBtn.classList.toggle("show", scrollTop > 220);
+    };
+
+    topBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    window.addEventListener("scroll", updateTopBtn, { passive: true });
+    window.addEventListener("resize", updateTopBtn);
+    updateTopBtn();
+  }
+  // ჩაის ბარათების ავტომატური ამოცნობა (ფოთლის watermark-ისთვის)
+  const markTeaCards = () => {
+    document.querySelectorAll(".product-card").forEach((card) => {
+      const text = card.textContent.toLowerCase();
+      if (
+        text.includes("ჩაი") ||
+        text.includes("tea") ||
+        text.includes("კარკადე") ||
+        text.includes("hibiscus") ||
+        text.includes("oolong") ||
+        text.includes("ულუნი")
+      ) {
+        card.classList.add("is-tea");
+      }
+    });
+  };
+
+  markTeaCards();
+  // თუ ფილტრაციით ან ძიებით ბარათები ხელახლა დარენდერდება, ისევ გადაამოწმოს
+  const productsContainer = document.querySelector(
+    ".products-grid, #productsGrid, main",
+  );
+  if (productsContainer) {
+    const teaObserver = new MutationObserver(markTeaCards);
+    teaObserver.observe(productsContainer, { childList: true, subtree: true });
+  }
 });
