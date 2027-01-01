@@ -51,10 +51,11 @@ document.addEventListener("DOMContentLoaded", () => {
       "group.tea": "🍵 ჩაის სახეობები",
       "prod.noResults": "პროდუქტი ვერ მოიძებნა.",
       "sort.default": "დალაგება: ნაგულისხმევი",
-      "sort.priceAsc": "ფასი: იაფიდან ძვირისკენ",
-      "sort.priceDesc": "ფასი: ძვირიდან იაფისკენ",
-      "sort.strengthDesc": "სიძლიერე: ძლიერიდან სუსტისკენ",
-      "sort.strengthAsc": "სიძლიერე: სუსტიდან ძლიერისკენ",
+      "sort.priceAsc": "ფასი: ზრდადობით",
+      "sort.priceDesc": "ფასი: კლებადობით",
+      "sort.strengthAsc": "ინტენსივობა: ზრდადობით",
+      "sort.strengthDesc": "ინტენსივობა: კლებადობით",
+
       // კონტაქტის გვერდი (contact.html)
       "contact.title": "დაგვიკავშირდით",
       "contact.desc":

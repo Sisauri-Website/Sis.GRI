@@ -1229,3 +1229,81 @@ body.dark-mode .sort-select:focus,
 body.dark-mode .sort-select:hover {
   border-color: #c97ad0;
 }
+/* ================= გრამაჟისა და ფასის კალკულატორი ================= */
+.weight-calc {
+  margin: 14px 0 18px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background-color: #f8eff9;
+  border: 1px solid #e6cde8;
+}
+
+.weight-calc-label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.weight-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.weight-btn {
+  padding: 6px 14px;
+  border-radius: 50px;
+  border: 1.5px solid #dec2e0;
+  background-color: var(--white);
+  color: var(--dark-purple);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.weight-btn:hover {
+  border-color: var(--primary-purple);
+}
+
+.weight-btn.active {
+  background-color: var(--primary-purple);
+  border-color: var(--primary-purple);
+  color: var(--white);
+}
+
+.weight-total {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--primary-purple);
+}
+
+/* Dark Mode მხარდაჭერა */
+body.dark-mode .weight-calc {
+  background-color: rgba(169, 69, 176, 0.12);
+  border-color: rgba(201, 122, 208, 0.25);
+}
+
+body.dark-mode .weight-calc-label {
+  color: #c8b6cc;
+}
+
+body.dark-mode .weight-btn {
+  background-color: #231a26;
+  border-color: rgba(201, 122, 208, 0.3);
+  color: #f4eaf5;
+}
+
+body.dark-mode .weight-btn.active {
+  background-color: var(--primary-purple);
+  border-color: var(--primary-purple);
+  color: var(--white);
+}
+
+body.dark-mode .weight-total {
+  color: #f0c9f5;
+}

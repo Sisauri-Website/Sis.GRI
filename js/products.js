@@ -1331,10 +1331,16 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("modalSubtitle").textContent = loc.price
       ? `${loc.tag}  •  ${loc.price}`
       : loc.tag;
+
     const modalSubtitleEl = document.getElementById("modalSubtitle");
+
+    // ძველი სიძლიერისა და კალკულატორის ბლოკების გასუფთავება
     const existingStrength = document.getElementById("modalStrengthBox");
     if (existingStrength) existingStrength.remove();
+    const existingCalc = document.getElementById("modalWeightCalc");
+    if (existingCalc) existingCalc.remove();
 
+    // სიძლიერის შკალა
     const strengthHtml = renderStrengthHtml(item, "modal-strength");
     if (strengthHtml && modalSubtitleEl) {
       modalSubtitleEl.insertAdjacentHTML(
@@ -1342,7 +1348,56 @@ document.addEventListener("DOMContentLoaded", () => {
         `<div id="modalStrengthBox">${strengthHtml}</div>`,
       );
     }
-    document.getElementById("modalDesc").textContent = loc.description;
+
+    // გრამაჟისა და ფასის კალკულატორი
+    const basePrice = parsePrice(item.price);
+    const modalDescEl = document.getElementById("modalDesc");
+    if (basePrice !== null && modalDescEl) {
+      const isCoffee = item.type === "coffee";
+      const baseWeight = isCoffee ? 100 : 50;
+      const weights = isCoffee ? [100, 250, 500, 1000] : [50, 100, 250];
+      const isEn = currentLang === "en";
+      const label = isEn ? "Select weight:" : "აირჩიე გრამაჟი:";
+      const totalLabel = isEn ? "Price:" : "ფასი:";
+
+      const formatWeight = (w) => {
+        if (w >= 1000) return isEn ? "1 kg" : "1 კგ";
+        return isEn ? `${w} g` : `${w} გრ`;
+      };
+
+      const calcBox = document.createElement("div");
+      calcBox.id = "modalWeightCalc";
+      calcBox.className = "weight-calc";
+      calcBox.innerHTML = `
+        <span class="weight-calc-label">${label}</span>
+        <div class="weight-buttons">
+          ${weights
+            .map(
+              (w, idx) =>
+                `<button type="button" class="weight-btn ${idx === 0 ? "active" : ""}" data-weight="${w}">${formatWeight(w)}</button>`,
+            )
+            .join("")}
+        </div>
+        <div class="weight-total">${totalLabel} <span id="weightTotalVal">${basePrice.toFixed(2)} ₾</span></div>
+      `;
+
+      const weightBtns = calcBox.querySelectorAll(".weight-btn");
+      const totalValEl = calcBox.querySelector("#weightTotalVal");
+
+      weightBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          weightBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const w = Number(btn.dataset.weight);
+          const total = (basePrice / baseWeight) * w;
+          totalValEl.textContent = `${total.toFixed(2)} ₾`;
+        });
+      });
+
+      modalDescEl.parentNode.insertBefore(calcBox, modalDescEl);
+    }
+
+    modalDescEl.textContent = loc.description;
   }
 
   function openModal(item) {
