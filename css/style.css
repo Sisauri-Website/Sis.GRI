@@ -2411,3 +2411,304 @@ footer {
   position: relative;
   z-index: 2;
 }
+/* ================= 1. ვიზუალური პროდუქტის ბარათები (Visual Header + Tasting Notes) ================= */
+.product-card-visual {
+  position: relative;
+  height: 74px;
+  margin: -24px -24px 16px -24px;
+  padding: 14px 20px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  border-radius: 16px 16px 0 0;
+  overflow: hidden;
+  background: linear-gradient(135deg, #2d1236 0%, #5e2c43 60%, #8a5a44 100%);
+  color: #fff;
+  z-index: 1;
+}
+
+.product-card.is-tea .product-card-visual {
+  background: linear-gradient(135deg, #1b3024 0%, #2f5440 60%, #4d7c5c 100%);
+}
+
+/* ნაზი ბზინვარება ვიზუალურ თავზე */
+.product-card-visual::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 85% 20%,
+    rgba(243, 214, 156, 0.28),
+    transparent 55%
+  );
+  pointer-events: none;
+}
+
+.product-card-visual .visual-icon {
+  font-size: 1.9rem;
+  line-height: 1;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.3));
+  position: relative;
+  z-index: 1;
+}
+
+.product-card-visual .visual-region {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 50px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(6px);
+  color: #fdf6e9;
+  position: relative;
+  z-index: 1;
+}
+
+/* გემოს ნოტების ტეგები ბარათზე */
+.flavor-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.flavor-tag {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 50px;
+  background: rgba(111, 78, 55, 0.09);
+  color: #5c3d2e;
+  border: 1px solid rgba(111, 78, 55, 0.18);
+}
+
+.product-card.is-tea .flavor-tag {
+  background: rgba(74, 124, 89, 0.1);
+  color: #2e5d3e;
+  border-color: rgba(74, 124, 89, 0.22);
+}
+
+body.dark-mode .flavor-tag {
+  background: rgba(212, 175, 55, 0.12);
+  color: #f3d69c;
+  border-color: rgba(212, 175, 55, 0.25);
+}
+
+body.dark-mode .product-card.is-tea .flavor-tag {
+  background: rgba(136, 201, 153, 0.12);
+  color: #a8e0b8;
+  border-color: rgba(136, 201, 153, 0.25);
+}
+
+/* ================= 2. ორსვეტიანი პრემიუმ მოდალი ================= */
+.modal-box.premium-modal {
+  max-width: 780px;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 24px;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+.premium-modal-grid {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  min-height: 360px;
+}
+
+.premium-modal-visual {
+  position: relative;
+  padding: 34px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(155deg, #1f0c24 0%, #441b3f 55%, #6e4738 100%);
+  color: #fff;
+  overflow: hidden;
+}
+
+.premium-modal-visual.is-tea {
+  background: linear-gradient(155deg, #13241b 0%, #234232 55%, #3d6b4c 100%);
+}
+
+.premium-modal-visual::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 30% 20%,
+    rgba(243, 214, 156, 0.25),
+    transparent 60%
+  );
+  pointer-events: none;
+}
+
+.premium-modal-emoji {
+  font-size: 4rem;
+  line-height: 1;
+  margin-bottom: 14px;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.35));
+}
+
+.premium-modal-origin {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #f3d69c;
+  margin-bottom: 6px;
+}
+
+.premium-modal-brew {
+  margin-top: 20px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.premium-modal-brew strong {
+  display: block;
+  color: #f3d69c;
+  margin-bottom: 4px;
+  font-size: 0.76rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.premium-modal-body {
+  padding: 34px 32px;
+  position: relative;
+}
+
+.modal-box.premium-modal .modal-close {
+  top: 14px;
+  right: 18px;
+  z-index: 5;
+}
+
+@media (max-width: 700px) {
+  .premium-modal-grid {
+    grid-template-columns: 1fr;
+  }
+  .premium-modal-visual {
+    padding: 24px 22px;
+    min-height: auto;
+  }
+  .premium-modal-emoji {
+    font-size: 2.8rem;
+    margin-bottom: 8px;
+  }
+  .premium-modal-body {
+    padding: 24px 20px;
+  }
+}
+/* ================= ჩაის ტიპების მიხედვით ფერები (ბარათის თავი + მოდალი) ================= */
+
+/* 1. მწვანე ჩაი — მომწვანო */
+.product-card.tea-green .product-card-visual,
+.premium-modal-visual.tea-green {
+  background: linear-gradient(
+    135deg,
+    #1b3a29 0%,
+    #2d6345 58%,
+    #4d9068 100%
+  ) !important;
+}
+.product-card.tea-green .flavor-tag {
+  background: rgba(45, 99, 69, 0.12);
+  color: #245238;
+  border-color: rgba(45, 99, 69, 0.24);
+}
+body.dark-mode .product-card.tea-green .flavor-tag {
+  background: rgba(105, 189, 139, 0.14);
+  color: #a4e3bc;
+  border-color: rgba(105, 189, 139, 0.28);
+}
+
+/* 2. ხილის / კენკრის ჩაი — მუქი წითელი */
+.product-card.tea-fruit .product-card-visual,
+.premium-modal-visual.tea-fruit {
+  background: linear-gradient(
+    135deg,
+    #3b0f1b 0%,
+    #6e1c30 58%,
+    #9e2d45 100%
+  ) !important;
+}
+.product-card.tea-fruit .flavor-tag {
+  background: rgba(110, 28, 48, 0.1);
+  color: #6e1c30;
+  border-color: rgba(110, 28, 48, 0.24);
+}
+body.dark-mode .product-card.tea-fruit .flavor-tag {
+  background: rgba(219, 99, 125, 0.15);
+  color: #f4a8b8;
+  border-color: rgba(219, 99, 125, 0.3);
+}
+
+/* 3. შავი ჩაი — შედარებით მუქი, ღრმა ტონი */
+.product-card.tea-black .product-card-visual,
+.premium-modal-visual.tea-black {
+  background: linear-gradient(
+    135deg,
+    #151214 0%,
+    #2a2224 58%,
+    #473632 100%
+  ) !important;
+}
+.product-card.tea-black .flavor-tag {
+  background: rgba(42, 34, 36, 0.1);
+  color: #362a28;
+  border-color: rgba(42, 34, 36, 0.24);
+}
+body.dark-mode .product-card.tea-black .flavor-tag {
+  background: rgba(201, 169, 138, 0.14);
+  color: #e6cbb0;
+  border-color: rgba(201, 169, 138, 0.28);
+}
+
+/* 4. მცენარეული ჩაი — როიბუშის თბილი ნარინჯისფერი */
+.product-card.tea-herbal .product-card-visual,
+.premium-modal-visual.tea-herbal {
+  background: linear-gradient(
+    135deg,
+    #4f220e 0%,
+    #8f3f19 58%,
+    #c96228 100%
+  ) !important;
+}
+.product-card.tea-herbal .flavor-tag {
+  background: rgba(143, 63, 25, 0.11);
+  color: #7d3614;
+  border-color: rgba(143, 63, 25, 0.25);
+}
+body.dark-mode .product-card.tea-herbal .flavor-tag {
+  background: rgba(235, 133, 76, 0.15);
+  color: #f7ba94;
+  border-color: rgba(235, 133, 76, 0.3);
+}
+/* 5. თეთრი ჩაი — ნაზი, მსუბუქი ოქროსფერ-მარგალიტისფერი */
+.product-card.tea-white .product-card-visual,
+.premium-modal-visual.tea-white {
+  background: linear-gradient(
+    135deg,
+    #5d5b56 0%,
+    #8f8b80 58%,
+    #bab4a6 100%
+  ) !important;
+}
+.product-card.tea-white .flavor-tag {
+  background: rgba(143, 139, 128, 0.14);
+  color: #4f4d47;
+  border-color: rgba(143, 139, 128, 0.3);
+}
+body.dark-mode .product-card.tea-white .flavor-tag {
+  background: rgba(214, 210, 198, 0.14);
+  color: #e6e3da;
+  border-color: rgba(214, 210, 198, 0.3);
+}

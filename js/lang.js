@@ -349,4 +349,214 @@ document.addEventListener("DOMContentLoaded", () => {
     const teaObserver = new MutationObserver(markTeaCards);
     teaObserver.observe(productsContainer, { childList: true, subtree: true });
   }
+  // ================= ვიზუალური ბარათების თავი + გემოს ნოტები =================
+  const enhanceProductCards = () => {
+    document.querySelectorAll(".product-card").forEach((card) => {
+      if (card.dataset.enhanced === "true") return;
+      card.dataset.enhanced = "true";
+
+      const isTea = card.classList.contains("is-tea");
+      const titleEl = card.querySelector("h3");
+      const badgeEl = card.querySelector(".product-badge");
+      const tagEl = card.querySelector(".product-tag");
+      const descEl = card.querySelector("p");
+
+      const regionText = badgeEl
+        ? badgeEl.textContent.trim()
+        : isTea
+          ? "Artisan Tea"
+          : "Specialty Coffee";
+
+      // 1. ვიზუალური თავი
+      const visual = document.createElement("div");
+      visual.className = "product-card-visual";
+      visual.innerHTML = `
+        <span class="visual-icon">${isTea ? "🍵" : "☕"}</span>
+        <span class="visual-region">${regionText}</span>
+      `;
+      card.insertBefore(visual, card.firstChild);
+
+      // 2. გემოს ნოტების ტეგები (არსებული .product-tag-დან)
+      if (tagEl && tagEl.textContent.trim() && descEl) {
+        const rawNotes = tagEl.textContent
+          .split(/[,&•/]+/)
+          .map((n) => n.trim())
+          .filter(Boolean)
+          .slice(0, 3);
+
+        if (rawNotes.length) {
+          const tagsWrap = document.createElement("div");
+          tagsWrap.className = "flavor-tags";
+          tagsWrap.innerHTML = rawNotes
+            .map((note) => `<span class="flavor-tag">${note}</span>`)
+            .join("");
+          card.insertBefore(tagsWrap, descEl);
+        }
+      }
+    });
+  };
+
+  enhanceProductCards();
+  const catalogObserverTarget = document.querySelector(
+    ".products-grid, #productsGrid, .catalog-section, main",
+  );
+  if (catalogObserverTarget) {
+    new MutationObserver(enhanceProductCards).observe(catalogObserverTarget, {
+      childList: true,
+      subtree: true,
+    });
+  }
+
+  // ================= ორსვეტიანი პრემიუმ მოდალი =================
+  const enhanceModal = (card) => {
+    const modalBox = document.querySelector(".modal-box");
+    if (!modalBox) return;
+
+    const isTea = card.classList.contains("is-tea");
+    const region =
+      card.querySelector(".product-badge")?.textContent.trim() ||
+      (isTea ? "Artisan Tea" : "Single-Origin");
+
+    const brewText = isTea
+      ? "85–95°C • 3–5 წთ • 2გრ / 200მლ"
+      : "თურქული / ესპრესო / ფილტრი / ფრენჩ-პრესი";
+
+    modalBox.classList.add("premium-modal");
+
+    let grid = modalBox.querySelector(".premium-modal-grid");
+    if (!grid) {
+      const closeBtn = modalBox.querySelector(".modal-close");
+      const contentNodes = Array.from(modalBox.children).filter(
+        (el) => el !== closeBtn,
+      );
+
+      grid = document.createElement("div");
+      grid.className = "premium-modal-grid";
+
+      const visualCol = document.createElement("div");
+      visualCol.className = "premium-modal-visual";
+
+      const bodyCol = document.createElement("div");
+      bodyCol.className = "premium-modal-body";
+      contentNodes.forEach((node) => bodyCol.appendChild(node));
+
+      grid.appendChild(visualCol);
+      grid.appendChild(bodyCol);
+      modalBox.appendChild(grid);
+    }
+
+    const visualCol = grid.querySelector(".premium-modal-visual");
+    visualCol.classList.toggle("is-tea", isTea);
+    visualCol.innerHTML = `
+      <div>
+        <div class="premium-modal-emoji">${isTea ? "🍵" : "☕"}</div>
+        <div class="premium-modal-origin">${region}</div>
+      </div>
+      <div class="premium-modal-brew">
+        <strong>${isTea ? "მომზადების წესი" : "რეკომენდებული მეთოდი"}</strong>
+        <span>${brewText}</span>
+      </div>
+    `;
+  };
+
+  document.addEventListener("click", (e) => {
+    const clickedCard = e.target.closest(".product-card");
+    if (clickedCard) {
+      setTimeout(() => enhanceModal(clickedCard), 20);
+    }
+  });
+  // ჩაის ქვეტიპის ავტომატური ამოცნობა (მწვანე / ხილის / შავი / მცენარეული)
+  const detectTeaTypes = () => {
+    document.querySelectorAll(".product-card.is-tea").forEach((card) => {
+      const badgeEl = card.querySelector(".product-badge");
+      const badge = (badgeEl ? badgeEl.textContent : "").toLowerCase().trim();
+
+      card.classList.remove(
+        "tea-green",
+        "tea-fruit",
+        "tea-black",
+        "tea-herbal",
+        "tea-white",
+      );
+
+      if (
+        badge.includes("შავი") ||
+        badge.includes("black") ||
+        badge.includes("პუ ერ") ||
+        badge.includes("pu-erh") ||
+        badge.includes("pu erh")
+      ) {
+        card.classList.add("tea-black");
+      } else if (
+        badge.includes("მცენარ") ||
+        badge.includes("herbal") ||
+        badge.includes("როიბუშ") ||
+        badge.includes("rooibos")
+      ) {
+        card.classList.add("tea-herbal");
+      } else if (badge.includes("ხილ") || badge.includes("fruit")) {
+        card.classList.add("tea-fruit");
+      } else if (badge.includes("თეთრი") || badge.includes("white")) {
+        card.classList.add("tea-white");
+      } else {
+        card.classList.add("tea-green");
+      }
+    });
+  };
+
+  detectTeaTypes();
+  const teaTypeTarget = document.querySelector(
+    ".products-grid, #productsGrid, .catalog-section, main",
+  );
+  if (teaTypeTarget) {
+    new MutationObserver(detectTeaTypes).observe(teaTypeTarget, {
+      childList: true,
+      subtree: true,
+    });
+  }
+
+  // მოდალსაც გადავცეთ იგივე ფერი
+  document.addEventListener("click", (e) => {
+    const clickedCard = e.target.closest(".product-card.is-tea");
+    if (!clickedCard) return;
+    setTimeout(() => {
+      const visualCol = document.querySelector(".premium-modal-visual");
+      if (!visualCol) return;
+      visualCol.classList.remove(
+        "tea-green",
+        "tea-fruit",
+        "tea-black",
+        "tea-herbal",
+        "tea-white",
+      );
+      [
+        "tea-green",
+        "tea-fruit",
+        "tea-black",
+        "tea-herbal",
+        "tea-white",
+      ].forEach((cls) => {
+        if (clickedCard.classList.contains(cls)) visualCol.classList.add(cls);
+      });
+    }, 30);
+  });
+
+  // მოდალსაც გადავცეთ იგივე ჩაის ფერი
+  document.addEventListener("click", (e) => {
+    const clickedCard = e.target.closest(".product-card.is-tea");
+    if (!clickedCard) return;
+    setTimeout(() => {
+      const visualCol = document.querySelector(".premium-modal-visual");
+      if (!visualCol) return;
+      visualCol.classList.remove(
+        "tea-green",
+        "tea-fruit",
+        "tea-black",
+        "tea-herbal",
+      );
+      ["tea-green", "tea-fruit", "tea-black", "tea-herbal"].forEach((cls) => {
+        if (clickedCard.classList.contains(cls)) visualCol.classList.add(cls);
+      });
+    }, 30);
+  });
 });
