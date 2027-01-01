@@ -209,4 +209,21 @@ document.addEventListener("DOMContentLoaded", () => {
       applyTheme(nextTheme);
     });
   }
+  // სკროლის პროგრესის ზოლი (მუშაობს ყველა გვერდზე)
+  const progressBar = document.createElement("div");
+  progressBar.id = "scrollProgressBar";
+  document.body.prepend(progressBar);
+
+  function updateScrollProgress() {
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const docHeight =
+      document.documentElement.scrollHeight -
+      document.documentElement.clientHeight;
+    const percent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    progressBar.style.width = `${percent}%`;
+  }
+
+  window.addEventListener("scroll", updateScrollProgress, { passive: true });
+  window.addEventListener("resize", updateScrollProgress);
+  updateScrollProgress();
 });
