@@ -226,4 +226,35 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("scroll", updateScrollProgress, { passive: true });
   window.addEventListener("resize", updateScrollProgress);
   updateScrollProgress();
+  // Sticky Shrink Header (ჩამოსქროლვისას შუშის ეფექტი და შემჭიდროება)
+  const headerEl = document.querySelector(".header");
+  if (headerEl) {
+    const toggleHeaderScrolled = () => {
+      headerEl.classList.toggle("scrolled", window.scrollY > 40);
+    };
+    window.addEventListener("scroll", toggleHeaderScrolled, { passive: true });
+    toggleHeaderScrolled();
+  }
+
+  // ნაზი Preloader (ნახევარწამიანი ანიმაცია გვერდის გახსნისას)
+  const preloader = document.createElement("div");
+  preloader.id = "sitePreloader";
+  preloader.innerHTML = `
+    <div class="preloader-cup">☕</div>
+    <div class="preloader-text">SISAURI GRINDERS</div>
+  `;
+  document.body.prepend(preloader);
+
+  const hidePreloader = () => {
+    setTimeout(() => {
+      preloader.classList.add("hide");
+      setTimeout(() => preloader.remove(), 450);
+    }, 350);
+  };
+
+  if (document.readyState === "complete") {
+    hidePreloader();
+  } else {
+    window.addEventListener("load", hidePreloader);
+  }
 });

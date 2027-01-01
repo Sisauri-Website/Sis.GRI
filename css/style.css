@@ -1651,3 +1651,105 @@ body.dark-mode #scrollProgressBar {
     height: 240px;
   }
 }
+/* ================= 1. Sticky Shrink & Blur Header ================= */
+.header {
+  transition:
+    padding 0.3s ease,
+    background-color 0.3s ease,
+    box-shadow 0.3s ease,
+    backdrop-filter 0.3s ease;
+}
+
+.header.scrolled {
+  padding: 6px 0;
+  background-color: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 6px 24px rgba(169, 69, 176, 0.12);
+}
+
+body.dark-mode .header.scrolled {
+  background-color: rgba(20, 14, 24, 0.82);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+}
+
+/* ================= 2. პროდუქტის ბარათის Glow Hover ================= */
+.product-card {
+  transition:
+    transform 0.28s ease,
+    box-shadow 0.28s ease,
+    border-color 0.28s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(169, 69, 176, 0.55);
+  box-shadow:
+    0 12px 28px rgba(169, 69, 176, 0.18),
+    0 0 16px rgba(216, 111, 224, 0.22);
+}
+
+.product-card:hover .product-price {
+  transform: scale(1.06);
+  transition: transform 0.25s ease;
+}
+
+body.dark-mode .product-card:hover {
+  border-color: rgba(240, 158, 247, 0.55);
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.5),
+    0 0 20px rgba(216, 111, 224, 0.28);
+}
+
+/* ================= 3. ნაზი Preloader (ყავის / ლოგოს ანიმაცია) ================= */
+#sitePreloader {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background-color: #ffffff;
+  transition:
+    opacity 0.45s ease,
+    visibility 0.45s ease;
+}
+
+body.dark-mode #sitePreloader {
+  background-color: #140e18;
+}
+
+#sitePreloader.hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.preloader-cup {
+  font-size: 2.6rem;
+  animation: preloaderPulse 1s ease-in-out infinite alternate;
+}
+
+.preloader-text {
+  font-weight: 700;
+  letter-spacing: 2px;
+  font-size: 0.95rem;
+  color: var(--primary-purple);
+}
+
+body.dark-mode .preloader-text {
+  color: #f0c9f5;
+}
+
+@keyframes preloaderPulse {
+  from {
+    transform: translateY(0) scale(0.95);
+    opacity: 0.7;
+  }
+  to {
+    transform: translateY(-8px) scale(1.1);
+    opacity: 1;
+  }
+}
