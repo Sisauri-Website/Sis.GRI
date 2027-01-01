@@ -55,6 +55,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "sort.priceDesc": "ფასი: კლებადობით",
       "sort.strengthAsc": "ინტენსივობა: ზრდადობით",
       "sort.strengthDesc": "ინტენსივობა: კლებადობით",
+      "quiz.btn": "✨ იპოვე შენი ყავა",
 
       // კონტაქტის გვერდი (contact.html)
       "contact.title": "დაგვიკავშირდით",
@@ -125,6 +126,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "sort.priceDesc": "Price: High to Low",
       "sort.strengthDesc": "Strength: High to Low",
       "sort.strengthAsc": "Strength: Low to High",
+      "quiz.btn": "✨ Find Your Coffee",
       // Contact Page (contact.html)
       "contact.title": "Contact Us",
       "contact.desc":

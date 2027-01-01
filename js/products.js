@@ -1447,6 +1447,249 @@ document.addEventListener("DOMContentLoaded", () => {
       updateModalContent(activeModalItem);
     }
   });
+  // ================= ყავის შერჩევის ქვიზი =================
+  const openQuizBtn = document.getElementById("openQuizBtn");
+  const quizModal = document.getElementById("quizModal");
+  const quizClose = document.getElementById("quizClose");
+  const quizContent = document.getElementById("quizContent");
 
+  let quizStep = 0;
+  let quizAnswers = {};
+
+  function getQuizSteps() {
+    const isEn = currentLang === "en";
+    return [
+      {
+        key: "strength",
+        question: isEn
+          ? "What coffee strength do you prefer?"
+          : "რა სიძლიერის ყავა გიყვარს?",
+        options: [
+          {
+            value: "mild",
+            label: isEn ? "🌸 Mild & Smooth" : "🌸 მსუბუქი და ნაზი",
+          },
+          {
+            value: "medium",
+            label: isEn ? "☕ Balanced Medium" : "☕ საშუალო / დაბალანსებული",
+          },
+          {
+            value: "strong",
+            label: isEn ? "🔥 Strong & Intense" : "🔥 ძლიერი და ინტენსიური",
+          },
+          { value: "decaf", label: isEn ? "🌙 Caffeine-Free" : "🌙 უკოფეინო" },
+        ],
+      },
+      {
+        key: "flavor",
+        question: isEn
+          ? "Which flavor profile sounds best?"
+          : "როგორი გემოს პროფილი გირჩევნია?",
+        options: [
+          {
+            value: "classic",
+            label: isEn ? "🤎 Classic & Smooth" : "🤎 კლასიკური",
+          },
+          {
+            value: "choco",
+            label: isEn ? "🍫 Chocolate & Nutty" : "🍫 შოკოლადი და თხილი",
+          },
+          {
+            value: "fruity",
+            label: isEn ? "🍊 Citrus & Fruity" : "🍊 ციტრუსოვანი / ხილოვანი",
+          },
+          {
+            value: "flavored",
+            label: isEn ? "✨ Sweet Aromas" : "✨ არომატული დანამატები",
+          },
+        ],
+      },
+      {
+        key: "brew",
+        question: isEn
+          ? "How do you usually brew coffee?"
+          : "როგორ ამზადებ ყავას?",
+        options: [
+          {
+            value: "turkish",
+            label: isEn ? "☕ Turkish / Cezve" : "☕ თურქული (ჯეზვე)",
+          },
+          {
+            value: "espresso",
+            label: isEn ? "⚡ Espresso / Machine" : "⚡ ესპრესო / აპარატი",
+          },
+          {
+            value: "any",
+            label: isEn ? "🎲 Any method" : "🎲 ნებისმიერი წესით",
+          },
+        ],
+      },
+    ];
+  }
+
+  function getQuizRecommendations() {
+    const coffees = products.filter((p) => p.type === "coffee");
+
+    if (quizAnswers.strength === "decaf") {
+      return coffees.filter((p) => p.name.includes("უკოფეინო"));
+    }
+
+    const scored = coffees.map((item) => {
+      let score = 0;
+      const strength = getCoffeeStrength(item) || 0;
+      const text = `${item.name} ${item.tag} ${item.description}`.toLowerCase();
+
+      if (quizAnswers.strength === "mild" && strength > 0 && strength <= 2)
+        score += 3;
+      if (quizAnswers.strength === "medium" && strength === 3) score += 3;
+      if (quizAnswers.strength === "strong" && strength >= 4) score += 3;
+      if (item.name.includes("უკოფეინო")) score -= 5;
+
+      if (
+        quizAnswers.flavor === "classic" &&
+        (text.includes("კლასიკ") || text.includes("დაბალანს"))
+      )
+        score += 2;
+      if (
+        quizAnswers.flavor === "choco" &&
+        (text.includes("შოკოლად") || text.includes("თხილ"))
+      )
+        score += 3;
+      if (
+        quizAnswers.flavor === "fruity" &&
+        (text.includes("ციტრუს") ||
+          text.includes("ხილ") ||
+          text.includes("მჟავიან"))
+      )
+        score += 3;
+      if (
+        quizAnswers.flavor === "flavored" &&
+        item.category === "flavored-coffee"
+      )
+        score += 4;
+
+      if (quizAnswers.brew === "turkish" && text.includes("თურქ")) score += 2;
+      if (
+        quizAnswers.brew === "espresso" &&
+        (text.includes("ესპრესო") || text.includes("აპარატ"))
+      )
+        score += 2;
+
+      return { item, score };
+    });
+
+    scored.sort((a, b) => b.score - a.score);
+    return scored.slice(0, 3).map((s) => s.item);
+  }
+
+  function renderQuiz() {
+    if (!quizContent) return;
+    const isEn = currentLang === "en";
+    const steps = getQuizSteps();
+
+    if (quizStep < steps.length) {
+      const step = steps[quizStep];
+      quizContent.innerHTML = `
+        <span class="quiz-step-badge">${isEn ? `Step ${quizStep + 1} of ${steps.length}` : `ნაბიჯი ${quizStep + 1} / ${steps.length}`}</span>
+        <h2 class="quiz-question">${step.question}</h2>
+        <div class="quiz-options">
+          ${step.options
+            .map(
+              (opt) =>
+                `<button type="button" class="quiz-option-btn" data-val="${opt.value}">${opt.label}</button>`,
+            )
+            .join("")}
+        </div>
+        ${
+          quizStep > 0
+            ? `<div class="quiz-actions"><button type="button" class="quiz-secondary-btn" id="quizBackBtn">${isEn ? "← Back" : "← უკან"}</button></div>`
+            : ""
+        }
+      `;
+
+      quizContent.querySelectorAll(".quiz-option-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          quizAnswers[step.key] = btn.dataset.val;
+          if (step.key === "strength" && btn.dataset.val === "decaf") {
+            quizStep = steps.length;
+          } else {
+            quizStep++;
+          }
+          renderQuiz();
+        });
+      });
+
+      const backBtn = document.getElementById("quizBackBtn");
+      if (backBtn) {
+        backBtn.addEventListener("click", () => {
+          quizStep--;
+          renderQuiz();
+        });
+      }
+    } else {
+      const recs = getQuizRecommendations();
+      quizContent.innerHTML = `
+        <span class="quiz-step-badge">${isEn ? "✨ Recommended for you" : "✨ შენთვის რეკომენდებული"}</span>
+        <h2 class="quiz-question">${isEn ? "Your ideal coffee matches:" : "შენი იდეალური ყავები:"}</h2>
+        <div class="quiz-results-list">
+          ${recs
+            .map((item, idx) => {
+              const loc = getLocalized(item);
+              return `
+                <div class="quiz-result-card" data-idx="${idx}">
+                  <div class="quiz-result-top">
+                    <h4>${loc.name}</h4>
+                    <span class="quiz-result-price">${loc.price || ""}</span>
+                  </div>
+                  ${renderStrengthHtml(item)}
+                  <p>${loc.tag}</p>
+                </div>
+              `;
+            })
+            .join("")}
+        </div>
+        <div class="quiz-actions">
+          <button type="button" class="quiz-secondary-btn" id="quizRestartBtn">${isEn ? "↻ Start over" : "↻ თავიდან"}</button>
+        </div>
+      `;
+
+      quizContent.querySelectorAll(".quiz-result-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          const picked = recs[Number(card.dataset.idx)];
+          quizModal.classList.remove("open");
+          openModal(picked);
+        });
+      });
+
+      document
+        .getElementById("quizRestartBtn")
+        .addEventListener("click", () => {
+          quizStep = 0;
+          quizAnswers = {};
+          renderQuiz();
+        });
+    }
+  }
+
+  if (openQuizBtn && quizModal) {
+    openQuizBtn.addEventListener("click", () => {
+      quizStep = 0;
+      quizAnswers = {};
+      renderQuiz();
+      quizModal.classList.add("open");
+    });
+  }
+
+  if (quizClose && quizModal) {
+    quizClose.addEventListener("click", () =>
+      quizModal.classList.remove("open"),
+    );
+  }
+
+  if (quizModal) {
+    quizModal.addEventListener("click", (e) => {
+      if (e.target === quizModal) quizModal.classList.remove("open");
+    });
+  }
   filterProducts();
 });

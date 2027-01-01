@@ -1320,3 +1320,186 @@ body.dark-mode .weight-total {
 body.dark-mode .results-count {
   color: #e8b8ed;
 }
+/* ================= ყავის ქვიზი (Find Your Coffee) ================= */
+.quiz-launch-btn {
+  display: block;
+  margin: 14px auto 18px;
+  padding: 12px 20px;
+  border-radius: 50px;
+  border: none;
+  background: linear-gradient(135deg, var(--primary-purple), #6f2575);
+  color: var(--white);
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: var(--transition);
+  box-shadow: 0 4px 12px rgba(169, 69, 176, 0.25);
+}
+
+.quiz-launch-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(169, 69, 176, 0.35);
+}
+
+.quiz-modal-box {
+  max-width: 540px;
+}
+
+.quiz-step-badge {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--primary-purple);
+  background: rgba(169, 69, 176, 0.12);
+  padding: 4px 12px;
+  border-radius: 50px;
+  margin-bottom: 12px;
+}
+
+.quiz-question {
+  font-size: 1.35rem;
+  color: var(--dark-purple);
+  margin-bottom: 18px;
+  line-height: 1.4;
+}
+
+.quiz-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.quiz-option-btn {
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1.5px solid #dec2e0;
+  background: var(--white);
+  color: var(--dark-purple);
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: var(--transition);
+}
+
+.quiz-option-btn:hover {
+  border-color: var(--primary-purple);
+  background: #f8eff9;
+  transform: translateY(-2px);
+}
+
+.quiz-results-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 16px 0 20px;
+}
+
+.quiz-result-card {
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1.5px solid #e6cde8;
+  background: #faf4fb;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.quiz-result-card:hover {
+  border-color: var(--primary-purple);
+  transform: translateX(4px);
+}
+
+.quiz-result-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.quiz-result-card h4 {
+  font-size: 1.05rem;
+  color: var(--dark-purple);
+  margin: 0;
+}
+
+.quiz-result-price {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--primary-purple);
+}
+
+.quiz-result-card p {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  margin: 6px 0 0;
+}
+
+.quiz-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.quiz-secondary-btn {
+  padding: 9px 16px;
+  border-radius: 50px;
+  border: 1.5px solid #dec2e0;
+  background: transparent;
+  color: var(--dark-purple);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.quiz-secondary-btn:hover {
+  border-color: var(--primary-purple);
+}
+
+/* Dark Mode მხარდაჭერა */
+body.dark-mode .quiz-question,
+body.dark-mode .quiz-result-card h4,
+body.dark-mode .quiz-secondary-btn {
+  color: #f4eaf5;
+}
+
+body.dark-mode .quiz-option-btn {
+  background: #231a26;
+  border-color: rgba(201, 122, 208, 0.3);
+  color: #f4eaf5;
+}
+
+body.dark-mode .quiz-option-btn:hover {
+  background: rgba(169, 69, 176, 0.2);
+  border-color: var(--primary-purple);
+}
+
+body.dark-mode .quiz-result-card {
+  background: rgba(169, 69, 176, 0.12);
+  border-color: rgba(201, 122, 208, 0.25);
+}
+
+body.dark-mode .quiz-result-price,
+body.dark-mode .quiz-step-badge {
+  color: #f0c9f5;
+}
+
+body.dark-mode .quiz-result-card p {
+  color: #c8b6cc;
+}
+
+@media (max-width: 600px) {
+  .quiz-options {
+    grid-template-columns: 1fr;
+  }
+  .quiz-launch-btn {
+    width: 100%;
+    text-align: center;
+  }
+}

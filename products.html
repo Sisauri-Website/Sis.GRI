@@ -174,6 +174,15 @@
             </select>
           </div>
 
+          <button
+            type="button"
+            id="openQuizBtn"
+            class="quiz-launch-btn"
+            data-i18n="quiz.btn"
+          >
+            ✨ იპოვე შენი ყავა
+          </button>
+
           <div class="filter-buttons" id="filterButtons">
             <button
               class="filter-btn active"
@@ -239,6 +248,7 @@
               სხვა ჩაი
             </button>
           </div>
+
           <p class="results-count" id="resultsCount" aria-live="polite"></p>
         </div>
 
@@ -277,6 +287,16 @@
         <h2 id="modalTitle"></h2>
         <p class="modal-subtitle" id="modalSubtitle"></p>
         <div class="modal-desc" id="modalDesc"></div>
+      </div>
+    </div>
+
+    <!-- ყავის შერჩევის ქვიზის მოდალი -->
+    <div class="modal-overlay" id="quizModal">
+      <div class="modal-box quiz-modal-box">
+        <button class="modal-close" id="quizClose" aria-label="დახურვა">
+          &times;
+        </button>
+        <div id="quizContent"></div>
       </div>
     </div>
 
