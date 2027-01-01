@@ -2381,3 +2381,70 @@ main,
 .catalog-section {
   background-image: none;
 }
+/* ================= გრიდის სრულად მოხსნა და თბილი ორგანული ფონი ================= */
+html,
+body,
+body::before,
+body::after,
+main,
+.products-section,
+.catalog-section,
+.hero + section {
+  background-image: none !important;
+}
+
+/* Light Mode — თბილი, სუფთა ფონი ნაზი იისფერი და ოქროსფერი ნათებებით */
+body {
+  background-color: #faf7fb !important;
+  background-image:
+    radial-gradient(
+      circle at 12% 18%,
+      rgba(216, 111, 224, 0.11) 0%,
+      transparent 45%
+    ),
+    radial-gradient(
+      circle at 88% 28%,
+      rgba(212, 175, 55, 0.09) 0%,
+      transparent 42%
+    ),
+    radial-gradient(
+      circle at 50% 82%,
+      rgba(111, 78, 55, 0.08) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at 80% 90%,
+      rgba(169, 69, 176, 0.07) 0%,
+      transparent 40%
+    ) !important;
+  background-attachment: fixed !important;
+  background-size: 100% 100% !important;
+}
+
+/* Dark Mode — ღრმა ესპრესო-იისფერი ფონი (იგივე კარგი ფერი, ოღონდ გრიდის გარეშე) */
+body.dark-mode {
+  background-color: #140e18 !important;
+  background-image:
+    radial-gradient(
+      circle at 15% 15%,
+      rgba(169, 69, 176, 0.18) 0%,
+      transparent 48%
+    ),
+    radial-gradient(
+      circle at 85% 30%,
+      rgba(212, 175, 55, 0.1) 0%,
+      transparent 44%
+    ),
+    radial-gradient(
+      circle at 45% 85%,
+      rgba(111, 78, 55, 0.15) 0%,
+      transparent 52%
+    ),
+    radial-gradient(
+      circle at 80% 90%,
+      rgba(169, 69, 176, 0.08) 0%,
+      transparent 42%
+    ) !important;
+  background-attachment: fixed !important;
+  background-size: 100% 100% !important;
+}
