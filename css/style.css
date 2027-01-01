@@ -1565,3 +1565,89 @@ body.dark-mode #scrollProgressBar {
   background: linear-gradient(90deg, #b855c0, #f09ef7);
   box-shadow: 0 0 10px rgba(240, 158, 247, 0.6);
 }
+/* ================= Hero სექციის ცოცხალი ანიმაცია (index.html) ================= */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background-size: 220% 220%;
+  animation: heroGradientShift 12s ease-in-out infinite;
+}
+
+/* მარცხენა ზედა მცურავი სინათლის ორბი */
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(65px);
+  opacity: 0.35;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero::before {
+  width: 340px;
+  height: 340px;
+  background: radial-gradient(circle, #d86fe0 0%, transparent 70%);
+  top: -110px;
+  left: -80px;
+  animation: heroFloatOne 10s ease-in-out infinite alternate;
+}
+
+/* მარჯვენა ქვედა მცურავი სინათლის ორბი */
+.hero::after {
+  width: 380px;
+  height: 380px;
+  background: radial-gradient(circle, #a945b0 0%, transparent 70%);
+  bottom: -130px;
+  right: -90px;
+  animation: heroFloatTwo 13s ease-in-out infinite alternate;
+}
+
+/* ტექსტი და ღილაკები ყოველთვის ზემოთ დარჩეს */
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+@keyframes heroGradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes heroFloatOne {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    transform: translate(70px, 45px) scale(1.18);
+  }
+}
+
+@keyframes heroFloatTwo {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    transform: translate(-65px, -40px) scale(1.15);
+  }
+}
+
+/* მობილურზე უფრო მსუბუქი ზომა */
+@media (max-width: 768px) {
+  .hero::before {
+    width: 220px;
+    height: 220px;
+  }
+  .hero::after {
+    width: 240px;
+    height: 240px;
+  }
+}
