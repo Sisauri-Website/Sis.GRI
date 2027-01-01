@@ -156,6 +156,14 @@
             <span class="contact-action" data-i18n="contact.phoneAction"
               >დარეკვა →</span
             >
+            <button
+              type="button"
+              class="copy-btn"
+              data-copy="0323888182"
+              data-i18n="contact.copy"
+            >
+              კოპირება
+            </button>
           </a>
 
           <!-- ელ.ფოსტა -->
@@ -178,6 +186,14 @@
             <span class="contact-action" data-i18n="contact.emailAction"
               >მოგვწერეთ →</span
             >
+            <button
+              type="button"
+              class="copy-btn"
+              data-copy="sisaurigrinders@gmail.com"
+              data-i18n="contact.copy"
+            >
+              კოპირება
+            </button>
           </a>
 
           <!-- Instagram -->
@@ -308,6 +324,39 @@
         grids.forEach((grid) => {
           new MutationObserver(observeCards).observe(grid, {
             childList: true,
+          });
+        });
+      });
+    </script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        document.querySelectorAll(".copy-btn").forEach((btn) => {
+          btn.addEventListener("click", async (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+
+            const textToCopy = btn.dataset.copy;
+            const isEn = (localStorage.getItem("siteLang") || "ka") === "en";
+
+            try {
+              await navigator.clipboard.writeText(textToCopy);
+            } catch {
+              const tempInput = document.createElement("input");
+              tempInput.value = textToCopy;
+              document.body.appendChild(tempInput);
+              tempInput.select();
+              document.execCommand("copy");
+              document.body.removeChild(tempInput);
+            }
+
+            const originalText = isEn ? "Copy" : "კოპირება";
+            btn.textContent = isEn ? "✓ Copied!" : "✓ დაკოპირებულია!";
+            btn.classList.add("copied");
+
+            setTimeout(() => {
+              btn.textContent = originalText;
+              btn.classList.remove("copied");
+            }, 2000);
           });
         });
       });

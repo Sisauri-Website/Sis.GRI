@@ -1503,3 +1503,47 @@ body.dark-mode .quiz-result-card p {
     text-align: center;
   }
 }
+/* ================= კოპირების ღილაკი (contact.html) ================= */
+.copy-btn {
+  margin-top: 12px;
+  padding: 6px 14px;
+  border-radius: 50px;
+  border: 1.5px solid #dec2e0;
+  background-color: transparent;
+  color: var(--primary-purple);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.copy-btn:hover {
+  background-color: var(--primary-purple);
+  border-color: var(--primary-purple);
+  color: var(--white);
+}
+
+.copy-btn.copied {
+  background-color: #2e8b57;
+  border-color: #2e8b57;
+  color: #ffffff;
+}
+
+/* Dark Mode მხარდაჭერა */
+body.dark-mode .copy-btn {
+  border-color: rgba(201, 122, 208, 0.35);
+  color: #f0c9f5;
+}
+
+body.dark-mode .copy-btn:hover {
+  background-color: var(--primary-purple);
+  border-color: var(--primary-purple);
+  color: #ffffff;
+}
+
+body.dark-mode .copy-btn.copied {
+  background-color: #2e8b57;
+  border-color: #2e8b57;
+  color: #ffffff;
+}

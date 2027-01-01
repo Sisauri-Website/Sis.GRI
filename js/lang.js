@@ -70,6 +70,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "contact.branchesDesc":
         "იხილეთ ყველა ფილიალის მისამართი და სამუშაო საათები Google Maps-ზე",
       "contact.branchesAction": "რუკაზე ნახვა →",
+      "contact.copy": "კოპირება",
     },
     en: {
       // Common (Navigation & Footer)
@@ -140,6 +141,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "contact.branchesDesc":
         "View all branch addresses and opening hours on Google Maps",
       "contact.branchesAction": "View on map →",
+      "contact.copy": "Copy",
     },
   };
 
