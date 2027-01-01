@@ -1692,4 +1692,67 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
   filterProducts();
+  // 1. მდიდრული „ციფრების ზოლი“ (Stats Strip) — ჩნდება მხოლოდ მთავარ გვერდზე Hero-ს ქვემოთ
+  const heroSection = document.querySelector(".hero");
+  if (heroSection && !document.querySelector(".stats-strip")) {
+    const statsStrip = document.createElement("section");
+    statsStrip.className = "stats-strip reveal-item";
+    const isEn = (localStorage.getItem("siteLang") || "ka") === "en";
+    statsStrip.innerHTML = `
+      <div class="stats-grid">
+        <div class="stat-item">
+          <span class="stat-number" data-target="69" data-suffix="+">0</span>
+          <span class="stat-label">${isEn ? "Coffee & Tea Varieties" : "სახეობის ყავა და ჩაი"}</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" data-target="100" data-suffix="%">0</span>
+          <span class="stat-label">${isEn ? "Freshly Roasted" : "ახლად მოხალული"}</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" data-target="2" data-suffix="">0</span>
+          <span class="stat-label">${isEn ? "Branches in Tbilisi" : "ფილიალი თბილისში"}</span>
+        </div>
+      </div>
+    `;
+    heroSection.after(statsStrip);
+
+    // ციფრების ნაზი count-up ანიმაცია
+    const animateStats = () => {
+      statsStrip.querySelectorAll(".stat-number").forEach((el) => {
+        const target = parseInt(el.dataset.target, 10);
+        const suffix = el.dataset.suffix || "";
+        const duration = 1200;
+        const startTime = performance.now();
+
+        const step = (now) => {
+          const progress = Math.min((now - startTime) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          el.textContent = Math.floor(eased * target) + suffix;
+          if (progress < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      });
+    };
+    setTimeout(animateStats, 400);
+  }
+
+  // 2. Scroll Reveal (ბარათებისა და სექციების ნაზი გამოჩენა ჩამოსქროლვისას)
+  const revealTargets = document.querySelectorAll(
+    ".section-title, .feature-card, .info-card, .about-card, .product-card, .stats-strip",
+  );
+  revealTargets.forEach((el) => el.classList.add("reveal-item"));
+
+  const revealObserver = new IntersectionObserver(
+    (entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("revealed");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12, rootMargin: "0px 0px -30px 0px" },
+  );
+
+  revealTargets.forEach((el) => revealObserver.observe(el));
 });
